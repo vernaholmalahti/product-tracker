@@ -19,8 +19,9 @@ export default function RootLayout() {
 
   // Load the brand font before drawing anything, so text doesn't jump
   // from the system font to Outfit after a moment.
-  const [fontsLoaded] = useFonts({ Outfit_400Regular, Outfit_600SemiBold, Outfit_700Bold });
-  if (!fontsLoaded) {
+  // If loading fails (fontError), carry on with the system font rather than staying blank forever.
+  const [fontsLoaded, fontError] = useFonts({ Outfit_400Regular, Outfit_600SemiBold, Outfit_700Bold });
+  if (!fontsLoaded && !fontError) {
     return null; // the splash screen stays visible meanwhile
   }
 

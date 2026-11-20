@@ -10,19 +10,49 @@ export function LoadingView() {
   );
 }
 
-// Full-screen error message with a retry button.
-export function ErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
+type ErrorViewProps = {
+  message: string;
+  onRetry: () => void;
+  // Use a different button when retrying can't help (e.g. a product that doesn't exist).
+  action?: { label: string; onPress: () => void };
+};
+
+// Full-screen error message with one button: "Try again" by default.
+export function ErrorView({ message, onRetry, action }: ErrorViewProps) {
   return (
     <View style={styles.centered}>
       <Text style={styles.errorText}>{message}</Text>
-      <Pressable style={styles.button} onPress={onRetry} accessibilityRole="button">
-        <Text style={styles.buttonText}>Try again</Text>
+      <Pressable style={styles.button} onPress={action?.onPress ?? onRetry} accessibilityRole="button">
+        <Text style={styles.buttonText}>{action?.label ?? "Try again"}</Text>
       </Pressable>
     </View>
   );
 }
 
+// Small message inside a screen that still shows content, e.g. "Couldn't refresh"
+// above a list that loaded earlier, or "No events yet" in an empty timeline.
+export function InlineNotice({ text, tone = "info" }: { text: string; tone?: "info" | "error" }) {
+  return (
+    <Text style={[styles.notice, tone === "error" && styles.noticeError]} accessibilityLiveRegion="polite">
+      {text}
+    </Text>
+  );
+}
+
 const styles = StyleSheet.create({
+  notice: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.mutedText,
+  },
+  noticeError: {
+    color: colors.plum,
+    backgroundColor: colors.card,
+    borderLeftWidth: 4,
+    borderLeftColor: colors.ripe,
+    padding: spacing.sm,
+  },
   centered: {
     flex: 1,
     alignItems: "center",

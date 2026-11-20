@@ -16,6 +16,12 @@ Explain in the app, in plain language, that a positive safety opinion is **not y
 
 **Label for US supplement ingredients:** FDA does not "authorise" supplement ingredients. For a `SUPPLEMENT_INGREDIENT` in the US, the stage `AUTHORISED` is stored as normal but the app shows the label **"Allowed in supplements"** instead of "Authorised".
 
+## Product groups
+
+Products are grouped by **what the ingredient is**, never by what it is said to do (decision 20 Nov 2026). Examples: *cultivated meat*, *precision fermentation*, *insect protein*, *probiotic bacteria*, *oligosaccharides*, *NAD+ precursors*.
+
+Never use benefit or disease groups such as "anti-ageing", "gut health" or "for Parkinson's": the app itself would then be making a health claim (ground rule 4), and health claims for foods and supplements are regulated by law. Medicines get their own category with stricter rules (`PROJECT_PLAN.md` Phase 9).
+
 ## Markets
 
 - A market is one jurisdiction with its own regulator: a country, or the EU. Never a region like "East Asia", because each country there approves products separately.

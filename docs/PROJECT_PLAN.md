@@ -80,13 +80,22 @@ Moved here from Phase 8: it only depends on the AI worker from Phase 6, so the a
 **Demo:** run the discovery job; a new product suggestion appears in the admin web page; approve it and it shows up in the app.
 
 ## Phase 7 – Polish for portfolio
-- [ ] Empty states, loading states, error messages
+- [x] Empty states, loading states, error messages
 - [ ] Branding: name **Ripe**, ripening-ring logo, palette Sprout #1FA463, Zest #A6D93B, Amber #FFB020, Ripe #FF5A1F, Plum #2B1B3D (text/dark), Cream #FFF7EC (background), font Outfit. Use the four ring colours for the timeline stages, always with text labels.
 - [ ] README screenshots and a short "how the AI pipeline works" section
 - [x] Basic tests: zod schema validation, diff logic, approval rules (+ schedule, API routes – `npm test`)
 - [x] GitHub Actions CI: typechecks + all tests on a fresh PostgreSQL on every push
 - [ ] Personal setup instead of public hosting (decision 20 Nov 2026): Mac as server, phone reaches it over Tailscale, real admin token, worker time when the Mac is awake, `preview` EAS build (standalone APK)
 - [ ] Later, if the app goes public: deploy server (e.g. Render/Railway/Fly) and publish with EAS
+
+## Phase 7b – More products (decision 20 Nov 2026)
+Research each product with sources first (as for Solein and NMN), then seed. Group products by **ingredient type**, never by health benefit (`CONTENT_GUIDELINES.md` → Product groups).
+- [ ] `Product.ingredientType` (e.g. `CULTIVATED_MEAT`, `PRECISION_FERMENTATION`, `PROBIOTIC_BACTERIA`, `NAD_PRECURSOR`) + filter in the app
+- [ ] Cultivated meat: e.g. GOOD Meat, UPSIDE Foods, Mosa Meat, Aleph Farms, Vow
+- [ ] Precision fermentation: e.g. Perfect Day / Remilk (dairy proteins), Onego Bio / EVERY (egg proteins)
+- [ ] Akkermansia muciniphila (pasteurised)
+- [ ] NR (nicotinamide riboside) and urolithin A
+- [ ] Each new product gets `searchKeywords` and its official pages as `SourceWatch` rows
 
 ## Phase 8 – Company portal
 Details: `docs/COMPANY_PORTAL.md` (product discovery was moved to Phase 6b)
@@ -100,9 +109,16 @@ Details: `docs/COMPANY_PORTAL.md` (product discovery was moved to Phase 6b)
 
 **Demo:** a test company signs up, gets verified, submits a product, admin approves it, it appears in the app.
 
+## Phase 9 – Medicines category (decision 20 Nov 2026)
+Medicines (for example treatments studied for Parkinson's disease) follow a different path from foods and supplements, so they get their own category, stages and wording rules. Plan this phase in detail before starting; it changes the data model.
+- [ ] New category `MEDICINE` with its own stages: clinical trial phase 1 / 2 / 3 → marketing authorisation application → approval (EMA, FDA, MHRA, HSA) → available
+- [ ] Official sources: EMA, FDA (drug approvals), MHRA, HSA, clinical trial registers
+- [ ] Wording rules: regulatory facts and official links only – never "helps", "works" or treatment advice; every medicine page tells users to talk to their doctor
+- [ ] AI prompt, schema and auto-publish rules extended for medicine stages (or medicines always reviewed by a human at first)
+
 ## Later ideas (not in scope yet)
 - Paid Pro plan for companies (see `docs/COMPANY_PORTAL.md`)
-- More products (precision-fermented proteins, cultivated meat, new sweeteners)
+- New sweeteners and other novel foods beyond Phase 7b
 - "Where can I buy it?" links once products launch
 - Finnish language version
 - Users can suggest products to track

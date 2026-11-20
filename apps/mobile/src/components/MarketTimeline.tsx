@@ -3,6 +3,7 @@ import type { Category, ProductDetail } from "@/api/types";
 import { formatCheckedDate } from "@/content/dates";
 import { colors, fonts, spacing } from "@/theme";
 import { StageChip } from "./StageChip";
+import { InlineNotice } from "./StatusViews";
 import { TimelineEvent } from "./TimelineEvent";
 
 type Props = {
@@ -21,6 +22,7 @@ export function MarketTimeline({ market, category }: Props) {
       {market.expectedNext && <Text style={styles.expected}>Next: {market.expectedNext}</Text>}
 
       <View style={styles.timeline}>
+        {market.events.length === 0 && <InlineNotice text="No events with a source yet in this market." />}
         {market.events.map((event, index) => (
           <TimelineEvent
             key={`${event.stage}-${event.eventDate}`}

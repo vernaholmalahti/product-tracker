@@ -1,8 +1,8 @@
-import { Stack, useLocalSearchParams } from "expo-router";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { FollowButton } from "@/components/FollowButton";
 import { MarketTimeline } from "@/components/MarketTimeline";
-import { ErrorView, LoadingView } from "@/components/StatusViews";
+import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
 import { SupplementDisclaimer } from "@/components/SupplementDisclaimer";
 import { categoryLabel } from "@/content/stages";
 import { useProduct } from "@/hooks/useProduct";
@@ -12,18 +12,36 @@ import { colors, fonts, spacing } from "@/theme";
 // /product/solein → slug = "solein".
 export default function ProductScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const { product, loading, error, reload } = useProduct(slug);
+  const { product, loading, error, notFound, reload } = useProduct(slug);
 
   if (loading && !product) return <LoadingView />;
-  if (error || !product) return <ErrorView message={error ?? "Product not found."} onRetry={reload} />;
+  if (notFound) {
+    // Retrying can't help: offer a way back instead (e.g. an old link or a removed product).
+    return (
+      <ErrorView
+        message="This product doesn't exist (anymore)."
+        onRetry={reload}
+        action={{ label: "Back to products", onPress: () => router.replace("/") }}
+      />
+    );
+  }
+  // Only a full-screen error if there's nothing to show; otherwise keep the content (see below).
+  if (!product) return <ErrorView message={error ?? "Something went wrong."} onRetry={reload} />;
 
   const isSupplement = product.category === "SUPPLEMENT_INGREDIENT";
   const meta = [categoryLabel(product.category), product.company].filter(Boolean).join(" · ");
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
+    <ScrollView
+      contentContainerStyle={styles.content}
+      // Pull down to reload the timeline
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} tintColor={colors.plum} />}
+    >
       {/* Sets the header title from inside the screen, once we know the name. */}
       <Stack.Screen options={{ title: product.name }} />
+
+      {/* A refresh failed, but we still have the earlier data: say so, keep showing it. */}
+      {error && <InlineNotice tone="error" text={`Couldn't refresh: ${error}`} />}
 
       <Text style={styles.meta}>{meta}</Text>
       <Text style={styles.description}>{product.shortDescription}</Text>
@@ -33,6 +51,9 @@ export default function ProductScreen() {
       {isSupplement && <SupplementDisclaimer />}
 
       <View style={styles.markets}>
+        {product.markets.length === 0 && (
+          <InlineNotice text="No market information yet. Follow the product to hear when its first application is filed." />
+        )}
         {product.markets.map((market) => (
           <MarketTimeline key={market.marketCode} market={market} category={product.category} />
         ))}

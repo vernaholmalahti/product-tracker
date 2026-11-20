@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
-import { ErrorView, LoadingView } from "@/components/StatusViews";
+import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
 import { findBrowseCategory, productsInCategory } from "@/content/categories";
 import { ALL_MARKETS, describeFilter, filterProducts, type MarketFilter } from "@/content/marketFilter";
 import { useProducts } from "@/hooks/useProducts";
@@ -39,6 +39,8 @@ export default function BrowseScreen() {
       ListHeaderComponent={
         <>
           <Stack.Screen options={{ title: browseCategory.title }} />
+          {/* A pull-to-refresh failed, but the earlier list is still shown – say so. */}
+          {error && <InlineNotice tone="error" text={`Couldn't refresh: ${error}`} />}
           <Text style={styles.intro}>{browseCategory.description}</Text>
           <MarketFilterBar markets={markets} value={filter} onChange={setFilter} />
         </>
