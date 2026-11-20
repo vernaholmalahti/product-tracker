@@ -5,6 +5,7 @@ import {
   useFonts,
 } from "@expo-google-fonts/outfit";
 import { Stack } from "expo-router";
+import { RipeWordmark } from "@/components/RipeWordmark";
 import { useNotificationTaps } from "@/hooks/useNotificationTaps";
 import { useRegisterDevice } from "@/hooks/useRegisterDevice";
 import { colors, fonts } from "@/theme";
@@ -35,7 +36,8 @@ export default function RootLayout() {
         contentStyle: { backgroundColor: colors.cream },
       }}
     >
-      <Stack.Screen name="index" options={{ title: "Ripe" }} />
+      {/* title is still used for the browser tab and the back button on other screens. */}
+      <Stack.Screen name="index" options={{ title: "Ripe", headerTitle: () => <RipeWordmark markSize={30} /> }} />
     </Stack>
   );
 }

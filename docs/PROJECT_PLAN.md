@@ -81,7 +81,7 @@ Moved here from Phase 8: it only depends on the AI worker from Phase 6, so the a
 
 ## Phase 7 – Polish for portfolio
 - [x] Empty states, loading states, error messages
-- [ ] Branding: name **Ripe**, ripening-ring logo, palette Sprout #1FA463, Zest #A6D93B, Amber #FFB020, Ripe #FF5A1F, Plum #2B1B3D (text/dark), Cream #FFF7EC (background), font Outfit. Use the four ring colours for the timeline stages, always with text labels.
+- [x] Branding: name **Ripe**, ripening-ring logo, palette Sprout #1FA463, Zest #A6D93B, Amber #FFB020, Ripe #FF5A1F, Plum #2B1B3D (text/dark), Cream #FFF7EC (background), font Outfit. Use the four ring colours for the timeline stages, always with text labels.
 - [ ] README screenshots and a short "how the AI pipeline works" section
 - [x] Basic tests: zod schema validation, diff logic, approval rules (+ schedule, API routes – `npm test`)
 - [x] GitHub Actions CI: typechecks + all tests on a fresh PostgreSQL on every push
