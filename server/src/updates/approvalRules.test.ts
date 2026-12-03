@@ -4,7 +4,7 @@ import { describe, test } from "node:test";
 import { type AutoPublishInput, evaluateAutoPublish } from "./approvalRules";
 import { isOfficialSource } from "./officialDomains";
 import { isForwardMove } from "./stageOrder";
-import { normaliseForMatch, quoteAppearsInText } from "./verifyQuote";
+import { normaliseForMatch, quoteAppearsInText } from "./quoteMatching";
 
 // An update that passes all 7 rules: EU Commission authorisation of Solein on EUR-Lex.
 const perfect: AutoPublishInput = {
