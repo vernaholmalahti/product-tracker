@@ -99,9 +99,11 @@ export async function runAiChecks(
   changedPages: ChangedPage[],
   deps: AiDependencies,
   now: Date = new Date(),
+  onlyProductSlugs?: string[], // tests only (RunOptions.onlyProductSlugs); undefined = all products
 ): Promise<AiStepResult> {
   const result: AiStepResult = { productsChecked: 0, aiCallsUsed: 0, costUsd: 0, pendingCreated: 0, autoPublished: 0, errors: [] };
   const products = await prisma.product.findMany({
+    where: onlyProductSlugs ? { slug: { in: onlyProductSlugs } } : undefined,
     orderBy: { lastAiCheckAt: { sort: "asc", nulls: "first" } }, // longest-unchecked first
     select: {
       id: true,

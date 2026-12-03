@@ -23,6 +23,9 @@ export type RunOptions = {
   now?: Date;
   // Tests only: don't fetch the real regulator sites; pretend these pages changed instead.
   fakeSourceChanges?: SourceChange[];
+  // Tests only: ask the AI about these products only (the fake run tests Solein and NMN,
+  // and must not spend AI_MAX_CALLS_PER_RUN on the other products first).
+  onlyProductSlugs?: string[];
 };
 
 function defaultAiDependencies(): AiDependencies | null {
@@ -65,7 +68,13 @@ export async function runUpdate(options: RunOptions = {}): Promise<RunSummary> {
 
     // Phase 6: AI search per product (limited by AI_MAX_CALLS_PER_RUN). Skipped without an API key.
     if (ai) {
-      const aiStep = await runAiChecks(run.id, await toChangedPages(sources.changes), ai, options.now);
+      const aiStep = await runAiChecks(
+        run.id,
+        await toChangedPages(sources.changes),
+        ai,
+        options.now,
+        options.onlyProductSlugs,
+      );
       summary.itemsChecked += aiStep.productsChecked;
       summary.aiCallsUsed = aiStep.aiCallsUsed;
       summary.aiCostUsd = aiStep.costUsd;

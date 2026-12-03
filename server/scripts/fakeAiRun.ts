@@ -104,6 +104,7 @@ async function main(): Promise<void> {
     const summary = await runUpdate({
       ai: fakeAi,
       fakeSourceChanges: [{ sourceWatchId: euUnionList.id, label: euUnionList.label, url: euUnionList.url }],
+      onlyProductSlugs: Object.keys(fakeReports), // the products this test has fake answers for
     });
 
     console.log("\nChecking the results:");
