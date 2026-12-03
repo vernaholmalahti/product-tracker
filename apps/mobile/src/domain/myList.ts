@@ -89,5 +89,3 @@ export function createMyList({ server, store, push, onChange, now = () => new Da
     },
   };
 }
-
-export type MyList = ReturnType<typeof createMyList>;

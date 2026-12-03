@@ -43,7 +43,7 @@ function getProjectId(): string | undefined {
 // Asks for permission (only shows the dialog the first time) and returns this phone's
 // Expo push token, e.g. "ExponentPushToken[abc...]". Returns null when push isn't possible:
 // web preview, permission denied, no project ID yet, or Expo Go on Android.
-export async function getPushToken(): Promise<string | null> {
+async function getPushToken(): Promise<string | null> {
   if (Platform.OS === "web") return null;
 
   try {

@@ -7,7 +7,7 @@ import { describe, test } from "node:test";
 import type { Market, MarketStatus, ProductSummary } from "./types.ts";
 import { findBrowseCategory, productsInCategory } from "./categories.ts";
 import { formatEventDate } from "./dates.ts";
-import { groupByIngredientType, ingredientTypeLabel } from "./ingredientTypes.ts";
+import { groupByIngredientType } from "./ingredientTypes.ts";
 import { describeFilter, filterProducts, marketsInRegion, parseMarketFilter, regionLabel } from "./marketFilter.ts";
 
 function status(marketCode: string, marketRegion: MarketStatus["marketRegion"]): MarketStatus {
@@ -124,10 +124,6 @@ describe("ingredient groups", () => {
         ["Polyphenol metabolites", ["urolithin-a"]],
       ],
     );
-  });
-
-  test("labels", () => {
-    assert.equal(ingredientTypeLabel("MICROBIAL_PROTEIN"), "Microbial protein");
   });
 });
 

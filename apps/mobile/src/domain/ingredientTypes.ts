@@ -13,10 +13,6 @@ const INGREDIENT_TYPE_LABELS: Record<IngredientType, string> = {
   OTHER: "Other",
 };
 
-export function ingredientTypeLabel(type: IngredientType): string {
-  return INGREDIENT_TYPE_LABELS[type];
-}
-
 export type ProductGroup = {
   type: IngredientType;
   title: string;
