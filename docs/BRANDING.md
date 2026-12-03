@@ -34,13 +34,16 @@ Put the mark on the left of the word, with a gap of about 15% of the mark's heig
 
 | Name | Hex | Use |
 |---|---|---|
-| Sprout | `#1FA463` | Stage: application / in the lab |
-| Zest | `#A6D93B` | Stage: under assessment |
-| Amber | `#FFB020` | Stage: positive safety opinion / authorised |
-| Ripe | `#FF5A1F` | Stage: on the market; main accent |
+| Sprout | `#1FA463` | Stage: authorised / on the market |
+| Zest | `#A6D93B` | Stage: positive safety opinion |
+| Amber | `#FFB020` | Stage: application submitted / under assessment |
+| Ripe | `#FF5A1F` | Main accent (arrows, highlights); not a stage colour |
+| Grey `neutral` | `#B8AFBF` | Stage: not submitted / rejected / withdrawn |
 | Plum | `#2B1B3D` | Text, dark surfaces, primary buttons |
 | Cream | `#FFF7EC` | App background |
 | Muted text | `#5E5266` | Secondary text on cream |
+
+Stage dots use one scale from early to finished – grey → yellow → light green → green – so "further along" always looks greener (decision 3 Dec 2026; before, the ring order Sprout → Ripe made "authorised" look like a warning). The scale is defined once, in `apps/mobile/src/components/stageColors.ts`. The logo ring keeps its four colours.
 
 Rules:
 - Always show a text label with a stage colour. Never use colour alone (some users are colour-blind).

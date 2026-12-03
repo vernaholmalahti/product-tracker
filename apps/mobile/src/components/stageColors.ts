@@ -1,15 +1,16 @@
 import type { Stage } from "@/domain/types";
 import { colors } from "@/theme";
 
-// Ring colours from docs/BRANDING.md. Always shown together with a text label,
-// never colour alone (colour-blind users).
+// One colour scale from early to finished (decision 3 Dec 2026, docs/BRANDING.md):
+// grey (not started / stopped) → yellow (in progress) → light green (safety opinion) → green (allowed).
+// Always shown together with a text label, never colour alone (colour-blind users).
 const stageColors: Record<Stage, string> = {
   NOT_SUBMITTED: colors.neutral,
-  APPLICATION_SUBMITTED: colors.sprout,
-  UNDER_ASSESSMENT: colors.zest,
-  POSITIVE_SAFETY_OPINION: colors.amber,
-  AUTHORISED: colors.amber,
-  ON_MARKET: colors.ripe,
+  APPLICATION_SUBMITTED: colors.amber,
+  UNDER_ASSESSMENT: colors.amber,
+  POSITIVE_SAFETY_OPINION: colors.zest,
+  AUTHORISED: colors.sprout,
+  ON_MARKET: colors.sprout,
   REJECTED: colors.neutral,
   WITHDRAWN: colors.neutral,
 };
