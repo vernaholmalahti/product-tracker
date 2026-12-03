@@ -36,6 +36,7 @@ Claude Code: tick the boxes as steps are finished.
 - [x] Follow / unfollow a product
 - [x] Server function `notifyFollowers(productId, message)`
 - [x] Test by changing a status manually in the database (tested 3 Dec 2026 via the Phase 4 flow: `pending:fake` → approve in the admin web page → status changed and the phone got the notification; then `test-data:clean`)
+- [x] "My list" screen (3 Dec 2026): ☆ Follow on product cards, followed products with their stage in the chosen markets, "Updated" badge when a stage changed since the user last opened the product. Which products are followed stays on the server (push needs it); follow date and last-seen stages are kept on the device (AsyncStorage)
 
 **Demo:** change a status → phone gets a notification.
 

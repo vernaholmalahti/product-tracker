@@ -94,6 +94,8 @@ cd server && npx prisma db seed       # add seed data from prisma/seed.ts (safe 
 # mobile (Expo SDK 58, routes in src/app/)
 cd apps/mobile && npx expo start      # scan QR with Expo Go; --tunnel if Wi-Fi blocks it; w = open in browser
 cd apps/mobile && npm run typecheck
+cd apps/mobile && npm run lint        # ESLint with Expo's rules (eslint.config.js)
+cd apps/mobile && npm test            # unit tests (node:test, Node 24 runs .ts directly): src/**/*.test.ts
 cd apps/mobile && npx expo install <package>   # add packages (SDK-compatible versions)
 cd apps/mobile && npx eas-cli@latest build --profile preview --platform android   # standalone APK (talks to the Mac over Tailscale)
 cd apps/mobile && npx eas-cli@latest env:list --environment preview   # EXPO_PUBLIC_API_URL for the preview build (kept in EAS, not git)

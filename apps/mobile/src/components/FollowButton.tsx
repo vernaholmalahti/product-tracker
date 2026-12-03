@@ -1,10 +1,41 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, type GestureResponderEvent, Pressable, StyleSheet, Text, View } from "react-native";
+import type { ProductStages } from "@/follows/followRecords";
 import { useFollow } from "@/hooks/useFollow";
 import { colors, fonts, spacing } from "@/theme";
 
+type Props = {
+  product: ProductStages; // the stages are saved when following, for the "Updated" badge
+  compact?: boolean; // small ☆/★ button for product cards; default = big button with explanation
+};
+
 // Follow / Following toggle for a product, with a short explanation underneath.
-export function FollowButton({ productSlug }: { productSlug: string }) {
-  const { following, busy, error, toggle } = useFollow(productSlug);
+export function FollowButton({ product, compact = false }: Props) {
+  const { following, busy, error, toggle } = useFollow(product);
+
+  if (compact) {
+    // On a card the whole card is a link. Stop the tap here so it only follows,
+    // and doesn't also open the product (preventDefault matters in the web version).
+    const onPress = (event: GestureResponderEvent) => {
+      event.stopPropagation();
+      event.preventDefault();
+      void toggle();
+    };
+    return (
+      <Pressable
+        onPress={onPress}
+        disabled={busy}
+        hitSlop={8} // easier to hit with a finger
+        accessibilityRole="button"
+        accessibilityLabel={following ? "Unfollow" : "Follow"}
+        accessibilityState={{ selected: following, busy }}
+        style={[styles.compact, following ? styles.compactFollowing : styles.compactFollow]}
+      >
+        <Text style={[styles.compactText, { color: following ? colors.cream : colors.plum }]}>
+          {following ? "★ Following" : "☆ Follow"}
+        </Text>
+      </Pressable>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -63,6 +94,23 @@ const styles = StyleSheet.create({
   },
   textFollowing: {
     color: colors.plum,
+  },
+  compact: {
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.md,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    borderColor: colors.plum,
+  },
+  compactFollow: {
+    backgroundColor: colors.card,
+  },
+  compactFollowing: {
+    backgroundColor: colors.plum, // filled = followed, clearly different from "☆ Follow"
+  },
+  compactText: {
+    fontFamily: fonts.semiBold,
+    fontSize: 13,
   },
   hint: {
     fontFamily: fonts.regular,

@@ -34,21 +34,25 @@ export default function AdminScreen() {
     [logOut],
   );
 
-  const load = useCallback(async () => {
+  // State is only set in .then/.catch/.finally callbacks (when the answer arrives),
+  // so it's safe to start from an effect (lint rule set-state-in-effect).
+  const fetchAndStore = useCallback(async () => {
     if (!token) return;
-    setLoading(true);
-    try {
-      setUpdates(await getPendingUpdates(token));
-    } catch (error) {
-      handleError(error);
-    } finally {
-      setLoading(false);
-    }
+    return getPendingUpdates(token)
+      .then(setUpdates)
+      .catch(handleError)
+      .finally(() => setLoading(false));
   }, [token, handleError]);
 
+  // Refresh button (a user action): show the spinner first, then fetch.
+  const load = useCallback(() => {
+    setLoading(true);
+    return fetchAndStore();
+  }, [fetchAndStore]);
+
   useEffect(() => {
-    void load();
-  }, [load]);
+    void fetchAndStore();
+  }, [fetchAndStore]);
 
   function removeFromList(id: string) {
     setUpdates((current) => current.filter((u) => u.id !== id));

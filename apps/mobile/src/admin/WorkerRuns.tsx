@@ -25,20 +25,26 @@ export function WorkerRuns({ token, onError }: Props) {
   const [runs, setRuns] = useState<UpdateRun[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
+  // State is only set in .then/.catch/.finally callbacks (when the answer arrives),
+  // so it's safe to start from an effect (lint rule set-state-in-effect).
+  const fetchAndStore = useCallback(
+    () =>
+      getUpdateRuns(token)
+        .then(setRuns)
+        .catch(onError)
+        .finally(() => setLoading(false)),
+    [token, onError],
+  );
+
+  // Refresh button (a user action): show the spinner first, then fetch.
+  const load = useCallback(() => {
     setLoading(true);
-    try {
-      setRuns(await getUpdateRuns(token));
-    } catch (error) {
-      onError(error);
-    } finally {
-      setLoading(false);
-    }
-  }, [token, onError]);
+    return fetchAndStore();
+  }, [fetchAndStore]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    void fetchAndStore();
+  }, [fetchAndStore]);
 
   return (
     <View style={styles.section}>

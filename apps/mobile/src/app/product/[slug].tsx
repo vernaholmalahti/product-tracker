@@ -1,10 +1,12 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { FollowButton } from "@/components/FollowButton";
 import { MarketTimeline } from "@/components/MarketTimeline";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
 import { SupplementDisclaimer } from "@/components/SupplementDisclaimer";
 import { categoryLabel } from "@/content/stages";
+import { useFollows } from "@/follows/FollowsProvider";
 import { useProduct } from "@/hooks/useProduct";
 import { colors, fonts, spacing } from "@/theme";
 
@@ -13,6 +15,13 @@ import { colors, fonts, spacing } from "@/theme";
 export default function ProductScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { product, loading, error, notFound, reload } = useProduct(slug);
+  const { markSeen } = useFollows();
+
+  // The user now sees the current stages → clears the "Updated" badge in My list.
+  // Runs again after a pull-to-refresh, because that loads a new product object.
+  useEffect(() => {
+    if (product) markSeen(product);
+  }, [product, markSeen]);
 
   if (loading && !product) return <LoadingView />;
   if (notFound) {
@@ -46,7 +55,7 @@ export default function ProductScreen() {
       <Text style={styles.meta}>{meta}</Text>
       <Text style={styles.description}>{product.shortDescription}</Text>
 
-      <FollowButton productSlug={product.slug} />
+      <FollowButton product={product} />
 
       {isSupplement && <SupplementDisclaimer />}
 

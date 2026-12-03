@@ -18,6 +18,9 @@ async function ensureAndroidChannel(): Promise<void> {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync("default", {
     name: "Status updates",
+    // False alarm from the import plugin: AndroidImportance IS exported (an enum re-exported with
+    // `export *` from NotificationChannelManager.types), and push works on the phone.
+    // eslint-disable-next-line import/namespace
     importance: Notifications.AndroidImportance.DEFAULT,
   });
 }

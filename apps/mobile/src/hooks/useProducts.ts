@@ -10,26 +10,33 @@ export function useProducts() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // useCallback keeps the same function between renders, so it can safely be
-  // listed as a dependency of useEffect below.
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
+  // Starts the requests and stores the answer. State is only set inside .then/.catch/.finally
+  // callbacks, i.e. later, when the answer arrives – so it's safe to start from an effect
+  // (setting state right away inside an effect causes an extra render: lint rule set-state-in-effect).
+  // useCallback keeps the same function between renders, so it can be a dependency of useEffect.
+  const fetchAndStore = useCallback(
+    () =>
       // Promise.all runs both requests at the same time instead of one after the other.
-      const [loadedProducts, loadedMarkets] = await Promise.all([getProducts(), getMarkets()]);
-      setProducts(loadedProducts);
-      setMarkets(loadedMarkets);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+      Promise.all([getProducts(), getMarkets()])
+        .then(([loadedProducts, loadedMarkets]) => {
+          setProducts(loadedProducts);
+          setMarkets(loadedMarkets);
+          setError(null);
+        })
+        .catch((e: unknown) => setError(e instanceof Error ? e.message : "Something went wrong."))
+        .finally(() => setLoading(false)),
+    [],
+  );
+
+  // Pull to refresh (a user action, not an effect): show the spinner first, then fetch.
+  const reload = useCallback(() => {
+    setLoading(true);
+    return fetchAndStore();
+  }, [fetchAndStore]);
 
   useEffect(() => {
-    void load(); // "void" = we start the promise on purpose without awaiting it
-  }, [load]);
+    void fetchAndStore(); // "void" = we start the promise on purpose without awaiting it
+  }, [fetchAndStore]);
 
-  return { products, markets, loading, error, reload: load };
+  return { products, markets, loading, error, reload };
 }
