@@ -3,6 +3,16 @@
 
 export type Category = "NOVEL_FOOD" | "SUPPLEMENT_INGREDIENT";
 
+// Product group: what the ingredient IS (server/prisma/schema.prisma → IngredientType).
+export type IngredientType =
+  | "MICROBIAL_PROTEIN"
+  | "CULTIVATED_MEAT"
+  | "PRECISION_FERMENTATION"
+  | "BACTERIAL_INGREDIENT"
+  | "NAD_PRECURSOR"
+  | "POLYPHENOL_METABOLITE"
+  | "OTHER";
+
 export type Stage =
   | "NOT_SUBMITTED"
   | "APPLICATION_SUBMITTED"
@@ -47,6 +57,7 @@ export type ProductSummary = {
   slug: string;
   name: string;
   category: Category;
+  ingredientType: IngredientType;
   company: string | null;
   shortDescription: string;
   imageUrl: string | null;

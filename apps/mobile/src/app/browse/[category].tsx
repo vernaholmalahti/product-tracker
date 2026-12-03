@@ -1,10 +1,11 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { RefreshControl, SectionList, StyleSheet, Text, View } from "react-native";
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
 import { findBrowseCategory, productsInCategory } from "@/content/categories";
+import { groupByIngredientType } from "@/content/ingredientTypes";
 import { ALL_MARKETS, describeFilter, filterProducts, type MarketFilter } from "@/content/marketFilter";
 import { useProducts } from "@/hooks/useProducts";
 import { colors, fonts, spacing } from "@/theme";
@@ -21,6 +22,7 @@ export default function BrowseScreen() {
   if (!browseCategory) return <ErrorView message={`Unknown category "${slug}".`} onRetry={reload} />;
 
   const visibleProducts = filterProducts(productsInCategory(products, browseCategory.category), filter);
+  const groups = groupByIngredientType(visibleProducts); // e.g. "NAD+ precursors": [NMN, NR]
 
   // First load: nothing to show yet.
   if (loading && products.length === 0) return <LoadingView />;
@@ -28,14 +30,18 @@ export default function BrowseScreen() {
   // Server unreachable or error, and no older data to show.
   if (error && products.length === 0) return <ErrorView message={error} onRetry={reload} />;
 
-  // FlatList only draws the rows that are on screen – it stays fast with many products.
+  // SectionList = FlatList with groups: each section gets a heading, and like FlatList
+  // it only draws the rows that are on screen, so it stays fast with many products.
   return (
-    <FlatList
-      data={visibleProducts}
+    <SectionList
+      sections={groups}
       keyExtractor={(product) => product.slug}
       renderItem={({ item }) => <ProductCard product={item} />}
+      renderSectionHeader={({ section }) => <Text style={styles.groupTitle}>{section.title}</Text>}
+      stickySectionHeadersEnabled={false} // headings scroll away with their products
       contentContainerStyle={styles.list}
       ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
+      SectionSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
       ListHeaderComponent={
         <>
           <Stack.Screen options={{ title: browseCategory.title }} />
@@ -64,5 +70,13 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: colors.mutedText,
     marginBottom: spacing.lg,
+  },
+  groupTitle: {
+    fontFamily: fonts.semiBold,
+    fontSize: 13,
+    letterSpacing: 0.6,
+    textTransform: "uppercase",
+    color: colors.mutedText,
+    marginTop: spacing.md,
   },
 });
