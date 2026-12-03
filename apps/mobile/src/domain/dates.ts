@@ -1,4 +1,4 @@
-import type { DatePrecision } from "@/api/types";
+import type { DatePrecision } from "@/domain/types";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

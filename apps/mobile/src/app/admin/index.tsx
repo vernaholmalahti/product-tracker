@@ -1,10 +1,10 @@
 import { Stack } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { approveUpdate, getPendingUpdates, rejectUpdate } from "@/api/adminClient";
-import { ApiError } from "@/api/client";
-import type { PendingUpdate } from "@/api/types";
-import { clearAdminToken, loadAdminToken, saveAdminToken } from "@/admin/adminToken";
+import { approveUpdate, getPendingUpdates, rejectUpdate } from "@/data/api/adminClient";
+import { ApiError } from "@/data/api/client";
+import type { PendingUpdate } from "@/domain/types";
+import { clearAdminToken, loadAdminToken, saveAdminToken } from "@/data/adminToken";
 import { LoginForm } from "@/admin/LoginForm";
 import { PendingUpdateCard } from "@/admin/PendingUpdateCard";
 import { WorkerRuns } from "@/admin/WorkerRuns";

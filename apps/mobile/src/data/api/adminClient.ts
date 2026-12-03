@@ -1,5 +1,5 @@
 import { request } from "./client";
-import type { PendingUpdate, UpdateRun } from "./types";
+import type { PendingUpdate, UpdateRun } from "@/domain/types";
 
 // Admin API calls. Each one sends "Authorization: Bearer <token>" (server: requireAdmin.ts).
 function adminHeaders(token: string): Record<string, string> {

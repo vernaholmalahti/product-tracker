@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { checkAdminToken } from "@/api/adminClient";
-import { ApiError } from "@/api/client";
+import { checkAdminToken } from "@/data/api/adminClient";
+import { ApiError } from "@/data/api/client";
 import { colors, fonts, spacing } from "@/theme";
 
 // Asks for the admin token and checks it with the server before accepting it.

@@ -1,4 +1,4 @@
-import type { IngredientType, ProductSummary } from "@/api/types";
+import type { IngredientType, ProductSummary } from "@/domain/types";
 
 // Group labels shown as headings in the product list (docs/CONTENT_GUIDELINES.md → Product groups).
 // Groups say what an ingredient IS, never what it does – no "gut health" or "anti-ageing" (ground rule 4).

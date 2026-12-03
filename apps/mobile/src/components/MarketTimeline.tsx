@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
-import type { Category, ProductDetail } from "@/api/types";
-import { formatCheckedDate } from "@/content/dates";
+import type { Category, ProductDetail } from "@/domain/types";
+import { formatCheckedDate } from "@/domain/dates";
 import { colors, fonts, spacing } from "@/theme";
 import { StageChip } from "./StageChip";
 import { InlineNotice } from "./StatusViews";

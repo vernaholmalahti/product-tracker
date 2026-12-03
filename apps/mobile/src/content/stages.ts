@@ -1,4 +1,4 @@
-import type { Category, SourceType, Stage } from "@/api/types";
+import type { Category, SourceType, Stage } from "@/domain/types";
 import { colors } from "@/theme";
 
 // Plain-English labels for each stage (docs/CONTENT_GUIDELINES.md).

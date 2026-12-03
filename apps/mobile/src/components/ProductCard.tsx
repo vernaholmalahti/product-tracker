@@ -1,6 +1,6 @@
 import { Link } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import type { ProductSummary } from "@/api/types";
+import type { ProductSummary } from "@/domain/types";
 import { categoryLabel } from "@/content/stages";
 import { colors, fonts, spacing } from "@/theme";
 import { FollowButton } from "./FollowButton";

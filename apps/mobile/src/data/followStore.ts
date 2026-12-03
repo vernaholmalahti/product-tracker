@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { type FollowRecord, parseFollowRecords } from "./followRecords";
+import { type FollowRecord, parseFollowRecords } from "@/domain/followRecords";
 
 // The ONLY file that reads or writes My list on the device.
 // AsyncStorage = a small key → text store on the phone (localStorage in the web version).

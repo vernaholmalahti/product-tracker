@@ -4,9 +4,9 @@ import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "rea
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
-import { describeFilter, filterProducts } from "@/content/marketFilter";
-import { followedProducts, hasUpdate } from "@/follows/followRecords";
-import { useFollows } from "@/follows/FollowsProvider";
+import { describeFilter, filterProducts } from "@/domain/marketFilter";
+import { followedProducts, hasUpdate } from "@/domain/followRecords";
+import { useFollows } from "@/hooks/FollowsProvider";
 import { useProducts } from "@/hooks/useProducts";
 import { useSavedMarketFilter } from "@/hooks/useSavedMarketFilter";
 import { colors, fonts, spacing } from "@/theme";

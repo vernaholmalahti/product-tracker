@@ -4,7 +4,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import type { Market, MarketStatus, ProductSummary } from "../api/types.ts";
+import type { Market, MarketStatus, ProductSummary } from "./types.ts";
 import { findBrowseCategory, productsInCategory } from "./categories.ts";
 import { formatEventDate } from "./dates.ts";
 import { groupByIngredientType, ingredientTypeLabel } from "./ingredientTypes.ts";

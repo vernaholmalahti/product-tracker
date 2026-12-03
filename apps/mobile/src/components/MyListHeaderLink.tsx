@@ -1,6 +1,6 @@
 import { Link } from "expo-router";
 import { Pressable, StyleSheet, Text } from "react-native";
-import { useFollows } from "@/follows/FollowsProvider";
+import { useFollows } from "@/hooks/FollowsProvider";
 import { colors, fonts, spacing } from "@/theme";
 
 // "★ My list" in the top-right corner of the header – the way to reach My list from any screen.

@@ -1,4 +1,4 @@
-import type { Category, ProductSummary } from "@/api/types";
+import type { Category, ProductSummary } from "@/domain/types";
 
 // The two ways to browse, shown on the landing screen.
 // `slug` is the readable part of the URL: /browse/novel-foods, /browse/supplements.

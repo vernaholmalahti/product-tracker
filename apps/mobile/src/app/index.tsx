@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { BROWSE_CATEGORIES, productsInCategory } from "@/content/categories";
-import { useFollows } from "@/follows/FollowsProvider";
+import { BROWSE_CATEGORIES, productsInCategory } from "@/domain/categories";
+import { useFollows } from "@/hooks/FollowsProvider";
 import { useProducts } from "@/hooks/useProducts";
 import { colors, fonts, spacing } from "@/theme";
 

@@ -6,7 +6,7 @@ import { MarketTimeline } from "@/components/MarketTimeline";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
 import { SupplementDisclaimer } from "@/components/SupplementDisclaimer";
 import { categoryLabel } from "@/content/stages";
-import { useFollows } from "@/follows/FollowsProvider";
+import { useFollows } from "@/hooks/FollowsProvider";
 import { useProduct } from "@/hooks/useProduct";
 import { colors, fonts, spacing } from "@/theme";
 

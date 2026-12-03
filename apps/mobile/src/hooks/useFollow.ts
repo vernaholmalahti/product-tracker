@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import type { ProductStages } from "@/follows/followRecords";
-import { useFollows } from "@/follows/FollowsProvider";
+import type { ProductStages } from "@/domain/followRecords";
+import { useFollows } from "@/hooks/FollowsProvider";
 
 // Follow state for one product, for a Follow button: whether it's followed, and a toggle.
 // The list itself lives in FollowsProvider (shared by all screens); this hook only adds

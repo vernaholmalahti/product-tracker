@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
-import { getUpdateRuns } from "@/api/adminClient";
-import type { UpdateRun } from "@/api/types";
+import { getUpdateRuns } from "@/data/api/adminClient";
+import type { UpdateRun } from "@/domain/types";
 import { colors, fonts, spacing } from "@/theme";
 
 type Props = {

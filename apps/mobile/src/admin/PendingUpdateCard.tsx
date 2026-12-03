@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
-import type { PendingUpdate } from "@/api/types";
-import { formatEventDate } from "@/content/dates";
+import type { PendingUpdate } from "@/domain/types";
+import { formatEventDate } from "@/domain/dates";
 import { sourceTypeLabel, stageColor, stageLabel } from "@/content/stages";
 import { colors, fonts, spacing } from "@/theme";
 

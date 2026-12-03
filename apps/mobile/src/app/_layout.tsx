@@ -7,7 +7,7 @@ import {
 import { Stack } from "expo-router";
 import { MyListHeaderLink } from "@/components/MyListHeaderLink";
 import { RipeWordmark } from "@/components/RipeWordmark";
-import { FollowsProvider } from "@/follows/FollowsProvider";
+import { FollowsProvider } from "@/hooks/FollowsProvider";
 import { useNotificationTaps } from "@/hooks/useNotificationTaps";
 import { useRegisterDevice } from "@/hooks/useRegisterDevice";
 import { colors, fonts } from "@/theme";

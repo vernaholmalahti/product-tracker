@@ -1,5 +1,5 @@
 import { API_URL } from "./config";
-import type { Market, ProductDetail, ProductSummary } from "./types";
+import type { Market, ProductDetail, ProductSummary } from "@/domain/types";
 
 // An error answer from our API. `status` lets callers react to e.g. 401 (wrong admin token).
 export class ApiError extends Error {

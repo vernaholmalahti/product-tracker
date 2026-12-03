@@ -4,9 +4,9 @@ import { RefreshControl, SectionList, StyleSheet, Text, View } from "react-nativ
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
-import { findBrowseCategory, productsInCategory } from "@/content/categories";
-import { groupByIngredientType } from "@/content/ingredientTypes";
-import { ALL_MARKETS, describeFilter, filterProducts, type MarketFilter } from "@/content/marketFilter";
+import { findBrowseCategory, productsInCategory } from "@/domain/categories";
+import { groupByIngredientType } from "@/domain/ingredientTypes";
+import { ALL_MARKETS, describeFilter, filterProducts, type MarketFilter } from "@/domain/marketFilter";
 import { useProducts } from "@/hooks/useProducts";
 import { colors, fonts, spacing } from "@/theme";
 

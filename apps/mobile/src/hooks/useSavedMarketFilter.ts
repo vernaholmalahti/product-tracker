@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useCallback, useEffect, useState } from "react";
-import { ALL_MARKETS, type MarketFilter, REGIONS } from "@/content/marketFilter";
+import { ALL_MARKETS, type MarketFilter, REGIONS } from "@/domain/marketFilter";
 
 // Like useState for a MarketFilter, but remembered on the device under `storageKey`,
 // so e.g. My list opens with the region the user picked last time.

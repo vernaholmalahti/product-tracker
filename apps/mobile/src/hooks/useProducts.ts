@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { getMarkets, getProducts } from "@/api/client";
-import type { Market, ProductSummary } from "@/api/types";
+import { getMarkets, getProducts } from "@/data/api/client";
+import type { Market, ProductSummary } from "@/domain/types";
 
 // A custom hook: a function starting with "use" that bundles state + effects,
 // so screens don't repeat the same loading/error code.

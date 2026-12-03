@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { registerDevice } from "@/api/client";
-import { getDeviceId } from "@/device/deviceId";
+import { registerDevice } from "@/data/api/client";
+import { getDeviceId } from "@/data/deviceId";
 
 // Tells the server about this device once per app start.
 // Browsing works without it, so a failure is only logged (it retries on the next start).

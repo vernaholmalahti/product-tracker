@@ -1,5 +1,5 @@
 import { ActivityIndicator, type GestureResponderEvent, Pressable, StyleSheet, Text, View } from "react-native";
-import type { ProductStages } from "@/follows/followRecords";
+import type { ProductStages } from "@/domain/followRecords";
 import { useFollow } from "@/hooks/useFollow";
 import { colors, fonts, spacing } from "@/theme";
 

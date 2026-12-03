@@ -1,7 +1,7 @@
 // "My list" data: what this device follows, and which stages the user has already seen.
 // Pure functions only (no AsyncStorage, no network), so they are easy to test: followRecords.test.ts.
 // Only `import type` here – types disappear when the code runs, so the tests can run in plain Node.
-import type { Stage } from "@/api/types";
+import type { Stage } from "@/domain/types";
 
 const STAGES: readonly Stage[] = [
   "NOT_SUBMITTED",

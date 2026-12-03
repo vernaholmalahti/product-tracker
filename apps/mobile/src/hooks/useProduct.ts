@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ApiError, getProduct } from "@/api/client";
-import type { ProductDetail } from "@/api/types";
+import { ApiError, getProduct } from "@/data/api/client";
+import type { ProductDetail } from "@/domain/types";
 
 // Loads one product with its timelines. Same pattern as useProducts.
 export function useProduct(slug: string) {

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import type { Category, Stage } from "@/api/types";
+import type { Category, Stage } from "@/domain/types";
 import { stageColor, stageLabel } from "@/content/stages";
 import { colors, fonts, spacing } from "@/theme";
 

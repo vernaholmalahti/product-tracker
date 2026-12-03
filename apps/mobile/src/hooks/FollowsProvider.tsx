@@ -1,7 +1,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { followProduct, getFollows, registerDevice, unfollowProduct } from "@/api/client";
-import { getDeviceId } from "@/device/deviceId";
-import { getPushToken } from "@/notifications/pushToken";
+import { followProduct, getFollows, registerDevice, unfollowProduct } from "@/data/api/client";
+import { getDeviceId } from "@/data/deviceId";
+import { getPushToken } from "@/data/pushToken";
 import {
   addFollow,
   type FollowRecord,
@@ -9,8 +9,8 @@ import {
   type ProductStages,
   removeFollow,
   syncWithServer,
-} from "./followRecords";
-import { loadFollowRecords, saveFollowRecords } from "./followStore";
+} from "@/domain/followRecords";
+import { loadFollowRecords, saveFollowRecords } from "@/data/followStore";
 
 type FollowsContextValue = {
   records: FollowRecord[];

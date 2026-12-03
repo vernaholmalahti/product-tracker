@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import type { Market } from "@/api/types";
-import { ALL_MARKETS, type MarketFilter, REGIONS, marketsInRegion, regionLabel } from "@/content/marketFilter";
+import type { Market } from "@/domain/types";
+import { ALL_MARKETS, type MarketFilter, REGIONS, marketsInRegion, regionLabel } from "@/domain/marketFilter";
 import { colors, fonts, spacing } from "@/theme";
 
 type Props = {
