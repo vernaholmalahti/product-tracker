@@ -172,6 +172,224 @@ const products: SeedProduct[] = [
       },
     ],
   },
+
+  // ─── Phase 7b batch a) – researched 3 Dec 2026 (CONTENT_GUIDELINES.md → Phase 7b batch a) ───
+  {
+    slug: "akkermansia",
+    name: "Pasteurised Akkermansia muciniphila",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "BACTERIAL_INGREDIENT",
+    company: "The Akkermansia Company",
+    shortDescription:
+      "A gut bacterium grown in fermenters, then pasteurised (inactivated) and freeze-dried, for use in food supplements.",
+    searchKeywords: ["Akkermansia muciniphila", "pasteurised Akkermansia", "pasteurized Akkermansia", "A-Mansia"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2019-10-01",
+            precision: "MONTH",
+            title: "Novel food application submitted",
+            summary: "A-Mansia Biotech (now The Akkermansia Company) applied to authorise pasteurised Akkermansia muciniphila as a novel food.",
+            sourceUrl: "https://www.efsa.europa.eu/en/efsajournal/pub/6780",
+            sourceType: "OFFICIAL",
+          },
+          {
+            stage: "POSITIVE_SAFETY_OPINION",
+            date: "2021-07-07",
+            precision: "DAY",
+            title: "EFSA adopts positive safety opinion",
+            summary:
+              "EFSA concluded it is safe under the proposed conditions of use in food supplements for adults, not including pregnant or breastfeeding women.",
+            sourceUrl: "https://www.efsa.europa.eu/en/efsajournal/pub/6780",
+            sourceType: "OFFICIAL",
+          },
+          {
+            stage: "AUTHORISED",
+            date: "2022-02-08",
+            precision: "DAY",
+            title: "Added to the EU list of authorised novel foods",
+            summary:
+              "Commission Implementing Regulation (EU) 2022/168 authorised it for food supplements. In February 2026 (Regulation 2026/391) the use was extended to ages 12–17.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/reg_impl/2022/168/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "POSITIVE_SAFETY_OPINION",
+        expectedNext: "FSA recommendation to ministers (risk management) – no date announced",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2022-02-01",
+            precision: "MONTH",
+            title: "Application to the Food Standards Agency",
+            summary: "The Akkermansia Company applied for authorisation in Great Britain (application RP1468).",
+            sourceUrl:
+              "https://science.food.gov.uk/article/125531-safety-assessment-on-pasteurised-akkermansia-muciniphila-used-as-a-food-supplement-rp1468",
+            sourceType: "OFFICIAL",
+          },
+          {
+            stage: "POSITIVE_SAFETY_OPINION",
+            date: "2024-12-05",
+            precision: "DAY",
+            title: "FSA and FSS safety assessment published",
+            summary:
+              "The Food Standards Agency and Food Standards Scotland concluded it is safe under the proposed conditions of use. This is not yet permission to sell: ministers still have to authorise it.",
+            sourceUrl:
+              "https://science.food.gov.uk/article/125531-safety-assessment-on-pasteurised-akkermansia-muciniphila-used-as-a-food-supplement-rp1468",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "nicotinamide-riboside",
+    name: "NR (nicotinamide riboside chloride)",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "NAD_PRECURSOR",
+    company: "ChromaDex",
+    shortDescription: "A form of vitamin B3 sold as a supplement ingredient, for example under the name Niagen.",
+    searchKeywords: ["nicotinamide riboside", "nicotinamide riboside chloride", "NR chloride", "Niagen"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED", // shown as "Allowed in supplements"
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2016-08-03",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary:
+              "FDA had no questions about ChromaDex's conclusion that NR is generally recognised as safe (GRAS notice 635) as a source of vitamin B3 in foods such as drinks and bars.",
+            sourceUrl: "https://www.fda.gov/food/gras-notice-inventory/agency-response-letter-gras-notice-no-grn-000635",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "POSITIVE_SAFETY_OPINION",
+            date: "2019-07-04",
+            precision: "DAY",
+            title: "EFSA adopts positive safety opinion",
+            summary:
+              "EFSA concluded it is safe under the proposed conditions of use in food supplements for adults, not including pregnant or breastfeeding women.",
+            sourceUrl: "https://www.efsa.europa.eu/en/efsajournal/pub/5775",
+            sourceType: "OFFICIAL",
+          },
+          {
+            stage: "AUTHORISED",
+            date: "2020-01-10",
+            precision: "DAY",
+            title: "Added to the EU list of authorised novel foods",
+            summary:
+              "Commission Implementing Regulation (EU) 2020/16 authorised it for food supplements for adults. For the first five years only the applicant, ChromaDex, could sell it.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/reg_impl/2020/16/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2020-01-10",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary:
+              "The EU authorisation applied in Great Britain during the Brexit transition and was kept afterwards. Since April 2025 it is on Great Britain's own list of authorised novel foods (NOVEL-96).",
+            sourceUrl: "https://data.food.gov.uk/regulated-products/novel_authorisations/novel-96",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "urolithin-a",
+    name: "Urolithin A",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "POLYPHENOL_METABOLITE",
+    company: "Amazentis (Timeline)",
+    shortDescription:
+      "A compound that gut bacteria make from ellagitannins, found for example in pomegranates. The ingredient is made by chemical synthesis and sold as Mitopure.",
+    searchKeywords: ["urolithin A", "Mitopure", "Amazentis", "Timeline urolithin"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED", // shown as "Allowed in supplements"
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2018-12-20",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary:
+              "FDA had no questions about Amazentis's conclusion that urolithin A is generally recognised as safe (GRAS notice 791) for use in foods such as protein shakes, bars and yoghurts.",
+            sourceUrl: "https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=791",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "EU",
+        currentStage: "APPLICATION_SUBMITTED",
+        expectedNext:
+          "Trade press reports a positive EFSA opinion (Feb 2026); not yet published in the EFSA Journal",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2018-08-01",
+            precision: "MONTH",
+            title: "Novel food application submitted",
+            summary: "Amazentis applied to authorise urolithin A as a novel food in the EU (application 2018/0538).",
+            sourceUrl:
+              "https://food.ec.europa.eu/document/download/8f10d273-65cb-4450-85cb-4bf389d8670c_en?filename=novel-food_sum_ongoing-app_2018-0538.pdf",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "UNDER_ASSESSMENT",
+        expectedNext: "The applicant has been asked for more data – no date announced",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2022-10-01",
+            precision: "MONTH",
+            title: "Application to the Food Standards Agency",
+            summary: "Amazentis applied for authorisation in Great Britain (application RP1777).",
+            sourceUrl: "https://acnfp.food.gov.uk/UrolithinADiscussionPaper",
+            sourceType: "OFFICIAL",
+          },
+          {
+            stage: "UNDER_ASSESSMENT",
+            date: "2025-09-24",
+            precision: "DAY",
+            title: "Expert committee asks for more data",
+            summary:
+              "The UK's Advisory Committee on Novel Foods and Processes discussed the application and asked the applicant for more data before it can finish the safety assessment.",
+            sourceUrl: "https://acnfp.food.gov.uk/Minutesofthe173rdMeetingheldonthe24thand25thSeptember2025",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 // Official pages the worker checks without AI (docs/AI_UPDATE_PIPELINE.md section 3).
@@ -226,6 +444,22 @@ const sourceWatches: {
     marketCode: "SG",
     kind: "PAGE_HASH",
     productSlug: null,
+  },
+  // Phase 7b batch a): the FSA register entries of the two open UK applications.
+  // A change here (e.g. status "Authorised") makes the worker ask the AI about that product.
+  {
+    label: "UK – FSA register: pasteurised Akkermansia muciniphila (RP1468)",
+    url: "https://data.food.gov.uk/regulated-product-applications/id/application/RP-1468",
+    marketCode: "UK",
+    kind: "PAGE_HASH",
+    productSlug: "akkermansia",
+  },
+  {
+    label: "UK – FSA register: urolithin A (RP1777)",
+    url: "https://data.food.gov.uk/regulated-product-applications/id/application/RP-1777",
+    marketCode: "UK",
+    kind: "PAGE_HASH",
+    productSlug: "urolithin-a",
   },
 ];
 

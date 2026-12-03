@@ -94,8 +94,8 @@ Research each product with sources first (as for Solein and NMN), then seed. Gro
 - [x] `Product.ingredientType` (e.g. `CULTIVATED_MEAT`, `PRECISION_FERMENTATION`, `BACTERIAL_INGREDIENT`, `NAD_PRECURSOR`) – the product list is grouped under these headings (works with the market filter)
 - [ ] Cultivated meat: e.g. GOOD Meat, UPSIDE Foods, Mosa Meat, Aleph Farms, Vow
 - [ ] Precision fermentation: e.g. Perfect Day / Remilk (dairy proteins), Onego Bio / EVERY (egg proteins)
-- [ ] Akkermansia muciniphila (pasteurised)
-- [ ] NR (nicotinamide riboside) and urolithin A
+- [x] Akkermansia muciniphila (pasteurised) – batch a), 3 Dec 2026
+- [x] NR (nicotinamide riboside) and urolithin A – batch a), 3 Dec 2026 (sources and decisions: `CONTENT_GUIDELINES.md` → Phase 7b batch a)
 - [ ] Each new product gets `searchKeywords` and its official pages as `SourceWatch` rows
 
 ## Phase 8 – Company portal
