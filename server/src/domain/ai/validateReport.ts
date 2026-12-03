@@ -1,4 +1,4 @@
-import { findBannedWords } from "../../content/bannedWords";
+import { findBannedWords } from "../bannedWords";
 import { findingSchema, type Finding, reportSchema } from "./findingsSchema";
 
 export type ValidationContext = {

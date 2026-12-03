@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { findPendingUpdates, findRecentUpdateRuns } from "../data/adminQueries";
-import { publishUpdate, rejectUpdate, UpdateError } from "../updates/publishUpdate";
+import { publishUpdate, rejectUpdate, UpdateError } from "../useCases/publishUpdate";
 import { requireAdmin } from "./requireAdmin";
 import { toPendingUpdate } from "./responses";
 

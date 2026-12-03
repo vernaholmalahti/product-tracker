@@ -1,5 +1,5 @@
 // Development test data: how to recognise it, and how to remove it.
-import { prisma } from "../src/db/client";
+import { prisma } from "../src/data/client";
 
 // Fake source used by `npm run pending:fake`.
 export const TEST_SOURCE_URL = "https://example.com/ripe-test-data";

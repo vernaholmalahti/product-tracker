@@ -2,7 +2,7 @@
 // `npm run ai:fake-run`) and resets affected statuses to their latest real event.
 //
 //   npm run test-data:clean
-import { prisma } from "../src/db/client";
+import { prisma } from "../src/data/client";
 import { cleanTestData } from "./testData";
 
 cleanTestData()

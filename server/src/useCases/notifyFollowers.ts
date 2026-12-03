@@ -1,5 +1,5 @@
-import { prisma } from "../db/client";
-import { sendPushMessages, type PushResult } from "./expoPush";
+import { prisma } from "../data/client";
+import { sendPushMessages, type PushResult } from "../data/expoPush";
 
 export type FollowerMessage = {
   title: string;

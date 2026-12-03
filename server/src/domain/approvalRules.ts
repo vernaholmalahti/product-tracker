@@ -1,4 +1,4 @@
-import { findBannedWords } from "../content/bannedWords";
+import { findBannedWords } from "./bannedWords";
 import type { Category, SourceType, Stage } from "../generated/prisma/client";
 import { isOfficialSource } from "./officialDomains";
 import { isForwardMove } from "./stageOrder";

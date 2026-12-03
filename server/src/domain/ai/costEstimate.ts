@@ -1,4 +1,4 @@
-import type { AiUsage } from "./askClaude";
+import type { AiUsage } from "../../data/ai/askClaude";
 
 // Claude API list prices for Claude Sonnet 5.5, November 2026 (USD). Only an estimate –
 // the real bill is in the Anthropic Console. Update if prices or the model change.

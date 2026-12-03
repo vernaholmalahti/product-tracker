@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, describe, test } from "node:test";
 import { config } from "../config";
-import { prisma } from "../db/client";
+import { prisma } from "../data/client";
 import { startTestServer, type TestServer } from "./testServer";
 
 let server: TestServer;

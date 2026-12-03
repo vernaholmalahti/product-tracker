@@ -1,10 +1,10 @@
-import { prisma } from "../db/client";
-import { verifyQuoteOnPage } from "../updates/verifyQuote";
-import { isAiConfigured } from "./ai/anthropicClient";
-import { askClaudeAboutProduct } from "./ai/askClaude";
-import { type AiDependencies, runAiChecks } from "./ai/runAiChecks";
-import type { ChangedPage } from "./ai/schedule";
-import { checkSources, type RunError, type SourceChange } from "./sources/checkSources";
+import { prisma } from "../data/client";
+import { verifyQuoteOnPage } from "./verifyQuote";
+import { isAiConfigured } from "../data/ai/anthropicClient";
+import { askClaudeAboutProduct } from "../data/ai/askClaude";
+import { type AiDependencies, runAiChecks } from "./runAiChecks";
+import type { ChangedPage } from "../domain/ai/schedule";
+import { checkSources, type RunError, type SourceChange } from "./checkSources";
 
 export type RunSummary = {
   updateRunId: string;

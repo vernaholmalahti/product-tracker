@@ -1,8 +1,8 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { config } from "../../config";
 import { getAnthropicClient } from "./anthropicClient";
-import { findingsToolSchema, REPORT_TOOL_NAME } from "./findingsSchema";
-import { buildUserMessage, type ProductPromptInput, SYSTEM_PROMPT } from "./prompt";
+import { findingsToolSchema, REPORT_TOOL_NAME } from "../../domain/ai/findingsSchema";
+import { buildUserMessage, type ProductPromptInput, SYSTEM_PROMPT } from "../../domain/ai/prompt";
 
 type BetaMessage = Anthropic.Beta.Messages.BetaMessage;
 type BetaContentBlock = Anthropic.Beta.Messages.BetaContentBlock;

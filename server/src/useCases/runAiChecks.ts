@@ -1,17 +1,17 @@
-import { config } from "../../config";
-import { prisma } from "../../db/client";
-import type { Stage } from "../../generated/prisma/client";
-import { evaluateAutoPublish } from "../../updates/approvalRules";
-import { isOfficialSource } from "../../updates/officialDomains";
-import { publishUpdate } from "../../updates/publishUpdate";
-import type { RunError } from "../sources/checkSources";
-import type { AiResult } from "./askClaude";
-import { estimateCostUsd } from "./costEstimate";
-import { diffFindings, type MarketState } from "./diffFindings";
-import { loadProductInput } from "./productInput";
-import type { ProductPromptInput } from "./prompt";
-import { type ChangedPage, relevantChangedPages, shouldCheckProduct } from "./schedule";
-import { type CheckedFinding, validateReport } from "./validateReport";
+import { config } from "../config";
+import { prisma } from "../data/client";
+import type { Stage } from "../generated/prisma/client";
+import { evaluateAutoPublish } from "../domain/approvalRules";
+import { isOfficialSource } from "../domain/officialDomains";
+import { publishUpdate } from "./publishUpdate";
+import type { RunError } from "./checkSources";
+import type { AiResult } from "../data/ai/askClaude";
+import { estimateCostUsd } from "../domain/ai/costEstimate";
+import { diffFindings, type MarketState } from "../domain/ai/diffFindings";
+import { loadProductInput } from "../data/ai/productInput";
+import type { ProductPromptInput } from "../domain/ai/prompt";
+import { type ChangedPage, relevantChangedPages, shouldCheckProduct } from "../domain/ai/schedule";
+import { type CheckedFinding, validateReport } from "../domain/ai/validateReport";
 
 // The two outside services, passed in so tests can use fakes (no API costs, no network).
 export type AiDependencies = {

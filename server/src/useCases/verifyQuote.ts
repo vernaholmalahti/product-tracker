@@ -1,5 +1,5 @@
-import { fetchPage } from "../worker/sources/fetchPage";
-import { quoteAppearsInText } from "./quoteMatching";
+import { fetchPage } from "../data/fetchPage";
+import { quoteAppearsInText } from "../domain/quoteMatching";
 
 // Fetches the source page ourselves and checks the quote is really on it.
 // true = found, false = page read but quote not there, null = couldn't check (PDF, error…).

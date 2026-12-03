@@ -1,4 +1,4 @@
-import { prisma } from "../db/client";
+import { prisma } from "./client";
 
 // Updates waiting for review, oldest first, with the product and market they belong to.
 export function findPendingUpdates() {

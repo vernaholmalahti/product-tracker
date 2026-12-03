@@ -5,8 +5,8 @@
 //   npm run worker:daily    stay running and run on WORKER_CRON (e.g. 06:00 every day)
 import cron from "node-cron";
 import { config } from "../config";
-import { prisma } from "../db/client";
-import { runUpdate } from "./runUpdate";
+import { prisma } from "../data/client";
+import { runUpdate } from "../useCases/runUpdate";
 
 async function runAndReport(): Promise<void> {
   console.log(`Worker run started ${new Date().toISOString()}`);

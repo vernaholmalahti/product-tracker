@@ -1,7 +1,7 @@
-import { prisma } from "../db/client";
+import { prisma } from "../data/client";
 import type { DatePrecision, PublishedBy } from "../generated/prisma/client";
-import { stageLabel } from "../content/stageLabels";
-import { notifyFollowers } from "../notifications/notifyFollowers";
+import { stageLabel } from "../domain/stageLabels";
+import { notifyFollowers } from "./notifyFollowers";
 
 // An error the API can turn into a clear HTTP answer.
 export class UpdateError extends Error {

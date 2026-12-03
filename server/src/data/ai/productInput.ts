@@ -1,6 +1,6 @@
-import { prisma } from "../../db/client";
-import type { ProductPromptInput } from "./prompt";
-import { type ChangedPage, relevantChangedPages } from "./schedule";
+import { prisma } from "../client";
+import type { ProductPromptInput } from "../../domain/ai/prompt";
+import { type ChangedPage, relevantChangedPages } from "../../domain/ai/schedule";
 
 // Builds what Claude is told about one product: its markets, current stage and the
 // latest known event per market (so it only reports what's newer), plus any official

@@ -9,10 +9,10 @@
 //   C. a source Claude never saw (invented)                  → should be DISCARDED
 // The results stay in the database so you can look at them on /admin and in the app.
 // Remove them afterwards with: npm run test-data:clean
-import { prisma } from "../src/db/client";
-import type { AiResult } from "../src/worker/ai/askClaude";
-import type { AiDependencies } from "../src/worker/ai/runAiChecks";
-import { runUpdate } from "../src/worker/runUpdate";
+import { prisma } from "../src/data/client";
+import type { AiResult } from "../src/data/ai/askClaude";
+import type { AiDependencies } from "../src/useCases/runAiChecks";
+import { runUpdate } from "../src/useCases/runUpdate";
 import { cleanTestData, TEST_TITLE_PREFIX } from "./testData";
 
 const OFFICIAL_URL = "https://eur-lex.europa.eu/eli/reg_impl/2026/2201/oj";

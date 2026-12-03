@@ -1,6 +1,6 @@
-import { prisma } from "../../db/client";
-import type { SourceWatch } from "../../generated/prisma/client";
-import { fetchPage } from "./fetchPage";
+import { prisma } from "../data/client";
+import type { SourceWatch } from "../generated/prisma/client";
+import { fetchPage } from "../data/fetchPage";
 
 export type SourceChange = { sourceWatchId: string; label: string; url: string };
 export type RunError = { where: string; message: string };

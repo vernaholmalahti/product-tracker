@@ -4,11 +4,11 @@
 // This costs real money (roughly $0.10–0.15), so it refuses to run without --spend:
 //
 //   npm run ai:test -- solein --spend
-import { prisma } from "../src/db/client";
-import { askClaudeAboutProduct } from "../src/worker/ai/askClaude";
-import { isAiConfigured } from "../src/worker/ai/anthropicClient";
-import { estimateCostUsd } from "../src/worker/ai/costEstimate";
-import { loadProductInput } from "../src/worker/ai/productInput";
+import { prisma } from "../src/data/client";
+import { askClaudeAboutProduct } from "../src/data/ai/askClaude";
+import { isAiConfigured } from "../src/data/ai/anthropicClient";
+import { estimateCostUsd } from "../src/domain/ai/costEstimate";
+import { loadProductInput } from "../src/data/ai/productInput";
 
 async function main(): Promise<void> {
   const slug = process.argv.slice(2).find((arg) => !arg.startsWith("--"));

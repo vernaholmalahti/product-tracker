@@ -1,7 +1,7 @@
 // Seed data from docs/CONTENT_GUIDELINES.md. Run: npx prisma db seed
 // Safe to run many times: it updates what exists and only adds missing events.
 // StatusEvents are never deleted (DATA_MODEL.md), so this script never deletes either.
-import { prisma } from "../src/db/client";
+import { prisma } from "../src/data/client";
 import type {
   Category,
   DatePrecision,

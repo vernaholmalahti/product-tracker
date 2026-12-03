@@ -1,4 +1,4 @@
-import { prisma } from "../db/client";
+import { prisma } from "./client";
 
 // Fields the app gets for every product and every market status.
 // "as const" keeps the exact field names, so Prisma knows the shape of the result.

@@ -4,7 +4,7 @@
 //   npm run ai:check
 import Anthropic from "@anthropic-ai/sdk";
 import { config } from "../src/config";
-import { getAnthropicClient, isAiConfigured } from "../src/worker/ai/anthropicClient";
+import { getAnthropicClient, isAiConfigured } from "../src/data/ai/anthropicClient";
 
 async function main(): Promise<void> {
   if (!isAiConfigured()) {

@@ -4,7 +4,7 @@
 //   npm run pending:fake -- solein EU AUTHORISED
 //
 // Clearly marked as test data; remove it with `npm run test-data:clean`.
-import { prisma } from "../src/db/client";
+import { prisma } from "../src/data/client";
 import { Stage } from "../src/generated/prisma/client";
 import { TEST_SOURCE_URL } from "./testData";
 

@@ -1,4 +1,4 @@
-import { prisma } from "../db/client";
+import { prisma } from "./client";
 
 // Asks the database the smallest possible question. True if it answers.
 export async function isDatabaseReachable(): Promise<boolean> {

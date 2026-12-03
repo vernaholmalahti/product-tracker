@@ -5,9 +5,9 @@
 //   2. npm run notify:status -- solein EU
 //
 // In the real app this happens automatically when an admin approves an update (Phase 4).
-import { prisma } from "../src/db/client";
-import { stageLabel } from "../src/content/stageLabels";
-import { notifyFollowers } from "../src/notifications/notifyFollowers";
+import { prisma } from "../src/data/client";
+import { stageLabel } from "../src/domain/stageLabels";
+import { notifyFollowers } from "../src/useCases/notifyFollowers";
 
 async function main(): Promise<void> {
   const [slug, marketCode] = process.argv.slice(2);

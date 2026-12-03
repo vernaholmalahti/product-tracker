@@ -1,4 +1,4 @@
-import { prisma } from "../db/client";
+import { prisma } from "../data/client";
 
 // What a device follows: a whole product (marketCode null) or one market of it.
 export type FollowInput = {
