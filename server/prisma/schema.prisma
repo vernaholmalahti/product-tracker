@@ -25,6 +25,9 @@ enum IngredientType {
   BACTERIAL_INGREDIENT // e.g. pasteurised Akkermansia ("probiotic" is avoided: it implies a health claim)
   NAD_PRECURSOR // e.g. NMN, NR
   POLYPHENOL_METABOLITE // e.g. urolithin A
+  INSECT_PROTEIN // e.g. dried mealworm
+  OLIGOSACCHARIDE // e.g. 2'-fucosyllactose (HMO)
+  VITAMIN_SOURCE // e.g. vitamin D2 mushroom powder
   OTHER
 }
 

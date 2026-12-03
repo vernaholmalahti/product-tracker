@@ -30,7 +30,10 @@ The groups are stored in `Product.ingredientType` (Phase 7b):
 | `BACTERIAL_INGREDIENT` | Bacterial ingredients | pasteurised *Akkermansia muciniphila* |
 | `NAD_PRECURSOR` | NAD+ precursors | NMN, NR |
 | `POLYPHENOL_METABOLITE` | Polyphenol metabolites | urolithin A |
-| `OTHER` | Other | fallback |
+| `INSECT_PROTEIN` | Insect protein | dried mealworm, house cricket |
+| `OLIGOSACCHARIDE` | Oligosaccharides | 2′-fucosyllactose (HMO) |
+| `VITAMIN_SOURCE` | Vitamin sources | vitamin D2 mushroom powder |
+| `OTHER` | Other ingredients | e.g. PQQ, spermidine, L-ergothioneine |
 
 Don't use the word **"probiotic"**: in the EU it is treated as an implied health claim, and it means *live* bacteria – pasteurised Akkermansia is authorised as inactivated bacteria.
 

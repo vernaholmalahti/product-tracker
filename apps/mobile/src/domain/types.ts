@@ -11,6 +11,9 @@ export type IngredientType =
   | "BACTERIAL_INGREDIENT"
   | "NAD_PRECURSOR"
   | "POLYPHENOL_METABOLITE"
+  | "INSECT_PROTEIN"
+  | "OLIGOSACCHARIDE"
+  | "VITAMIN_SOURCE"
   | "OTHER";
 
 export type Stage =

@@ -7,10 +7,13 @@ const INGREDIENT_TYPE_LABELS: Record<IngredientType, string> = {
   MICROBIAL_PROTEIN: "Microbial protein",
   CULTIVATED_MEAT: "Cultivated meat",
   PRECISION_FERMENTATION: "Precision fermentation",
+  INSECT_PROTEIN: "Insect protein",
   BACTERIAL_INGREDIENT: "Bacterial ingredients",
+  OLIGOSACCHARIDE: "Oligosaccharides",
   NAD_PRECURSOR: "NAD+ precursors",
   POLYPHENOL_METABOLITE: "Polyphenol metabolites",
-  OTHER: "Other",
+  VITAMIN_SOURCE: "Vitamin sources",
+  OTHER: "Other ingredients",
 };
 
 export type ProductGroup = {
