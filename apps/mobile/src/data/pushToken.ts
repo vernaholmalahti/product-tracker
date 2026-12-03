@@ -1,6 +1,9 @@
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
+import type { PushNotifications } from "@/domain/myList";
+import { registerDevice } from "./api/client";
+import { getDeviceId } from "./deviceId";
 
 // How to show a notification that arrives while the app is open: as a banner and in the list.
 // (shouldShowAlert is deprecated in SDK 58 – banner + list replace it.)
@@ -59,3 +62,12 @@ export async function getPushToken(): Promise<string | null> {
     return null;
   }
 }
+
+// PushNotifications in domain/myList.ts: ask for permission, then tell the server this
+// phone's push token. Without a token (web, permission denied) following still works.
+export const pushNotifications: PushNotifications = {
+  async enable() {
+    const token = await getPushToken();
+    if (token) await registerDevice(await getDeviceId(), token);
+  },
+};
