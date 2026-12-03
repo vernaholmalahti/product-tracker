@@ -38,11 +38,12 @@ A use case or interface is added only where there is real logic or a real outsid
 
 ### 2. API server (`server/src/api`)
 - Express + TypeScript.
+- **Code layers (same idea as the app, Dec 2026):** `api/` route handlers only check the input (zod), call a use case or query and pick the HTTP status; response shaping is in `api/responses.ts`. `useCases/` holds steps with real rules (follow, register device, publish/reject an update, notify followers, the worker run). `domain/` holds pure rules with unit tests (approval rules, stage order, quote matching, AI findings diff/schedule/validation). `data/` talks to the outside world (Prisma queries, web pages, Expo push service, Claude). Routes never call Prisma directly.
 - Public routes: products, timelines, follow/unfollow, register push token.
 - Admin routes: list/approve/reject pending updates (protected).
 - Sends push notifications through the Expo push service.
 
-### 3. Worker (`server/src/worker`)
+### 3. Worker (`server/src/worker` starts it; the steps are in `server/src/useCases`)
 - Separate process from the API so a slow AI call never slows down the app.
 - Runs daily with `node-cron`; can also be run manually with `npm run worker`.
 - Steps:

@@ -44,9 +44,11 @@ ripe/
     mobile/        # Expo app (consumer screens on phone + admin review as a web page)
   server/
     src/
-      api/         # Express routes
-      worker/      # daily update job (sources + AI + diff)
-      db/          # Prisma client
+      api/         # Express routes (thin: check input, call a use case or query, answer)
+      useCases/    # steps with rules: follow, publishUpdate, runUpdate, runAiChecks…
+      domain/      # pure rules: approval rules, stage order, diff, schedule (unit tested)
+      data/        # Prisma client + queries, web pages, Expo push, Claude
+      worker/      # entry point of the daily update job (node-cron)
     prisma/
       schema.prisma
       seed.ts
@@ -76,7 +78,7 @@ docker compose exec db psql -U ripe   # SQL prompt inside the database
 # server (API on http://localhost:4000, PORT in server/.env)
 cd server && cp .env.example .env   # first time only
 cd server && npm run dev        # start API with auto-restart; GET /health also checks the database
-cd server && npm run typecheck  # strict TypeScript check, no output = OK
+cd server && npm run typecheck  # strict TypeScript check of src/, scripts/ and prisma/ (tsconfig.check.json), no output = OK
 cd server && npm test           # unit tests (node:test via tsx): src/**/*.test.ts
 cd server && npm run build      # compile to dist/
 cd server && npm start          # run compiled dist/index.js
