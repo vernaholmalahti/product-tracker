@@ -26,6 +26,16 @@ flowchart TD
 - Admin web page (Expo for web, same codebase): pending updates and product suggestions, only after admin login. Made for a desktop browser, also works in a phone browser.
 - Talks **only** to our own API. Never calls the AI or external sites directly.
 
+**Code layers (clean architecture, kept light – Dec 2026).** Imports only point inward; `npm run lint` enforces it (`eslint.config.js`).
+
+| Layer | Folder | What goes there |
+|---|---|---|
+| domain | `src/domain/` | Types and business rules as plain TypeScript: stage labels, market/region filter, ingredient groups, My list rules and use cases (`myList.ts`). No React, storage or network – outside things come in through small interfaces (`FollowServer`, `FollowRecordStore`, `PushNotifications`). Tested with `npm test`. |
+| data | `src/data/` | The outside world: the Ripe API (`api/`), AsyncStorage (`followStore.ts`, `savedMarketFilter.ts`), device ID, push token, admin token. Implements the domain interfaces. |
+| presentation | `src/app/` (routes), `src/components/`, `src/hooks/`, `src/admin/` | Screens and components. Data comes through hooks (`useAsyncData`, `useProducts`, `useFollows`…), never straight from fetch or AsyncStorage. |
+
+A use case or interface is added only where there is real logic or a real outside dependency – plain loading (e.g. the product list) goes from a hook straight to `data/api`.
+
 ### 2. API server (`server/src/api`)
 - Express + TypeScript.
 - Public routes: products, timelines, follow/unfollow, register push token.
