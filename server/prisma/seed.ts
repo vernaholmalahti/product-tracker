@@ -49,6 +49,17 @@ type SeedProduct = {
   markets: SeedMarketStatus[];
 };
 
+// Official pages, built from their numbers (fewer long URLs to mistype).
+// FDA's GRAS notice inventory record, e.g. GRN 625:
+const fdaGrasNotice = (grn: number) =>
+  `https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=${grn}`;
+// The FSA's list of novel foods authorised in Great Britain, e.g. NOVEL-119:
+const fsaAuthorisedNovelFood = (number: number) =>
+  `https://data.food.gov.uk/regulated-products/novel_authorisations/novel-${number}`;
+// Summary for GB entries that were EU authorisations kept after Brexit (FSA "status change date" 31 Dec 2020).
+const KEPT_AFTER_BREXIT =
+  "The EU authorisation applied in Great Britain before Brexit and was kept afterwards. It is on Great Britain's own list of authorised novel foods.";
+
 const products: SeedProduct[] = [
   {
     slug: "solein",
@@ -390,7 +401,645 @@ const products: SeedProduct[] = [
       },
     ],
   },
+
+  // ─── Supplement ingredients, added 3 Dec 2026 (sources checked that day) ───
+  {
+    slug: "s-acetyl-glutathione",
+    name: "S-acetyl glutathione",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OTHER",
+    company: "Gnosis by Lesaffre (Emothion)",
+    shortDescription: "A chemically modified form of glutathione, a compound made of three amino acids, for use in food supplements.",
+    searchKeywords: ["S-acetyl glutathione", "S-acetyl-L-glutathione", "SAG", "Emothion"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "POSITIVE_SAFETY_OPINION",
+        expectedNext: "European Commission decision pending – no date announced",
+        events: [
+          {
+            stage: "POSITIVE_SAFETY_OPINION",
+            date: "2026-09-01",
+            precision: "MONTH",
+            title: "EFSA publishes positive safety opinion",
+            summary:
+              "EFSA concluded it is safe under the proposed conditions of use in food supplements for adults. It is not yet authorised: the European Commission still has to decide.",
+            sourceUrl:
+              "https://www.nutraingredients.com/Article/2026/09/11/gnosis-novel-form-of-glutathione-gets-green-light-from-efsa/",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "spermidine",
+    name: "Spermidine (wheat germ extract)",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OTHER",
+    company: null,
+    shortDescription: "An extract of wheat germ that is rich in spermidine, a compound found in many foods.",
+    searchKeywords: ["spermidine", "spermidine-rich wheat germ extract", "spermidineLIFE"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2017-12-20",
+            precision: "DAY",
+            title: "On the EU list of authorised novel foods",
+            summary:
+              "Spermidine-rich wheat germ extract is on the Union list of authorised novel foods, set up by Commission Implementing Regulation (EU) 2017/2470.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/reg_impl/2017/2470/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2017-12-20",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary: `${KEPT_AFTER_BREXIT} (NOVEL-130)`,
+            sourceUrl: fsaAuthorisedNovelFood(130),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "l-ergothioneine",
+    name: "L-ergothioneine",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OTHER",
+    company: "Tetrahedron (Ergoneine)",
+    shortDescription: "An amino acid derivative found in mushrooms and other foods. This form is made by chemical synthesis.",
+    searchKeywords: ["L-ergothioneine", "ergothioneine", "Ergoneine", "Tetrahedron"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2017-07-13",
+            precision: "DAY",
+            title: "Authorised as a novel food in the EU",
+            summary:
+              "Commission Implementing Decision (EU) 2017/1281 authorised Tetrahedron's L-ergothioneine for food supplements. Regulation (EU) 2018/462 later added more food categories.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/dec_impl/2017/1281/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2017-07-13",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary: `${KEPT_AFTER_BREXIT} (NOVEL-78)`,
+            sourceUrl: fsaAuthorisedNovelFood(78),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pqq",
+    name: "PQQ (pyrroloquinoline quinone disodium salt)",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OTHER",
+    company: null, // several manufacturers
+    shortDescription: "A compound found in small amounts in foods such as kiwi fruit and soybeans. The ingredient is made by fermentation.",
+    searchKeywords: ["PQQ", "pyrroloquinoline quinone", "pyrroloquinoline quinone disodium salt", "BioPQQ"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED", // shown as "Allowed in supplements"
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2016-08-18",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary:
+              "FDA had no questions about Nascent Health Sciences' GRAS notice 625 for PQQ disodium salt. Several other companies have received the same answer since.",
+            sourceUrl: fdaGrasNotice(625),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2018-08-10",
+            precision: "DAY",
+            title: "Authorised as a novel food in the EU",
+            summary: "Commission Implementing Regulation (EU) 2018/1122 authorised it for food supplements, not for pregnant or breastfeeding women.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/reg_impl/2018/1122/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2018-08-10",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary: `${KEPT_AFTER_BREXIT} (NOVEL-119)`,
+            sourceUrl: fsaAuthorisedNovelFood(119),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "1-mna",
+    name: "1-MNA (1-methylnicotinamide chloride)",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OTHER",
+    company: "Pharmena",
+    shortDescription: "A compound the body makes from vitamin B3 (nicotinamide). The ingredient is made by chemical synthesis.",
+    searchKeywords: ["1-MNA", "1-methylnicotinamide", "1-methylnicotinamide chloride", "Pharmena"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2018-08-10",
+            precision: "DAY",
+            title: "Authorised as a novel food in the EU",
+            summary: "Commission Implementing Regulation (EU) 2018/1123 authorised Pharmena's 1-MNA for food supplements for adults.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/reg_impl/2018/1123/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2018-08-10",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary: `${KEPT_AFTER_BREXIT} (NOVEL-3)`,
+            sourceUrl: fsaAuthorisedNovelFood(3),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    // No market rows yet: the EU novel food catalogue lists fisetin as "not yet authorised",
+    // but whether an application exists couldn't be verified (decision 3 Dec 2026: no guessing).
+    slug: "fisetin",
+    name: "Fisetin",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OTHER",
+    company: null,
+    shortDescription: "A plant compound (flavonoid) found in strawberries, apples and other fruit.",
+    searchKeywords: ["fisetin", "fisetin novel food"],
+    markets: [],
+  },
+  {
+    slug: "2-fucosyllactose",
+    name: "2′-fucosyllactose (2′-FL)",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "OLIGOSACCHARIDE",
+    company: null, // several manufacturers
+    shortDescription:
+      "A sugar found in human breast milk (a human milk oligosaccharide, HMO). The ingredient is made by fermentation or chemical synthesis.",
+    searchKeywords: ["2'-fucosyllactose", "2′-FL", "2'-FL", "human milk oligosaccharide", "HMO"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED", // shown as "Allowed in supplements"
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2015-09-16",
+            precision: "DAY",
+            title: "FDA has no questions about the first GRAS notice",
+            summary:
+              "FDA had no questions about Glycom's GRAS notice 546, the first of more than 20 notices for 2′-FL from different companies.",
+            sourceUrl: fdaGrasNotice(546),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2016-03-11",
+            precision: "DAY",
+            title: "Authorised as a novel food ingredient in the EU",
+            summary:
+              "Commission Implementing Decision (EU) 2016/376 authorised it, including in food supplements for the general population (not for infants).",
+            sourceUrl: "https://eur-lex.europa.eu/eli/dec_impl/2016/376/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2016-03-11",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary: `${KEPT_AFTER_BREXIT} (NOVEL-4)`,
+            sourceUrl: fsaAuthorisedNovelFood(4),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "vitamin-d2-mushroom-powder",
+    name: "Vitamin D2 mushroom powder",
+    category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "VITAMIN_SOURCE",
+    company: null, // several manufacturers
+    shortDescription: "Powder from mushrooms that were exposed to UV light, which raises their vitamin D2 content.",
+    searchKeywords: ["vitamin D2 mushroom powder", "UV-treated mushroom powder", "mushroom vitamin D2"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2020-08-06",
+            precision: "DAY",
+            title: "Authorised as a novel food in the EU",
+            summary:
+              "Commission Implementing Regulation (EU) 2020/1163 authorised it. Later regulations added versions from other applicants.",
+            sourceUrl: "https://eur-lex.europa.eu/eli/reg_impl/2020/1163/oj",
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2020-08-06",
+            precision: "DAY",
+            title: "Authorised in Great Britain",
+            summary: `${KEPT_AFTER_BREXIT} (NOVEL-145; another applicant's version was authorised in GB in May 2023, NOVEL-161)`,
+            sourceUrl: fsaAuthorisedNovelFood(145),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+
+  // ─── Novel foods: proteins made by fermentation, added 3 Dec 2026 ───
+  {
+    // EU: application 2021/1350 exists, but its date couldn't be verified → no EU row yet.
+    slug: "fy-protein",
+    name: "Fy protein",
+    category: "NOVEL_FOOD",
+    ingredientType: "MICROBIAL_PROTEIN",
+    company: "Nature's Fynd",
+    shortDescription: "Protein-rich fungus (Fusarium strain flavolapis) grown by fermentation, used in foods such as plant-based patties.",
+    searchKeywords: ["Fy protein", "Nature's Fynd", "Fusarium flavolapis", "Fynder Group"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2021-03-26",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary: "FDA had no questions about Nature's Fynd's conclusion that its fungal protein is generally recognised as safe (GRAS notice 904).",
+            sourceUrl: fdaGrasNotice(904),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "bioalbumen",
+    name: "Bioalbumen (animal-free egg protein)",
+    category: "NOVEL_FOOD",
+    ingredientType: "PRECISION_FERMENTATION",
+    company: "Onego Bio (Finland)",
+    shortDescription: "Ovalbumin, the main egg white protein, made by a fungus (Trichoderma reesei) through fermentation instead of by hens.",
+    searchKeywords: ["Bioalbumen", "Onego Bio", "animal-free egg protein", "precision fermentation ovalbumin"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2025-09-16",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary: "FDA had no questions about Onego Bio's conclusion that its ovalbumin is generally recognised as safe (GRAS notice 1249).",
+            sourceUrl: fdaGrasNotice(1249),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "vivici-beta-lactoglobulin",
+    name: "Animal-free whey protein (Vivici)",
+    category: "NOVEL_FOOD",
+    ingredientType: "PRECISION_FERMENTATION",
+    company: "Vivici",
+    shortDescription: "Beta-lactoglobulin, the main whey protein in milk, made by a yeast through fermentation instead of by cows.",
+    searchKeywords: ["Vivici", "beta-lactoglobulin", "animal-free whey", "precision fermentation whey"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2025-02-28",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary: "FDA had no questions about Vivici's conclusion that its beta-lactoglobulin is generally recognised as safe (GRAS notice 1200).",
+            sourceUrl: fdaGrasNotice(1200),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    // UK: an application from April 2022 is mentioned in search results, but the ACNFP page is gone → no UK row yet.
+    slug: "perfect-day-beta-lactoglobulin",
+    name: "Animal-free whey protein (Perfect Day)",
+    category: "NOVEL_FOOD",
+    ingredientType: "PRECISION_FERMENTATION",
+    company: "Perfect Day",
+    shortDescription: "Beta-lactoglobulin, the main whey protein in milk, made by a fungus (Trichoderma reesei) through fermentation instead of by cows.",
+    searchKeywords: ["Perfect Day", "beta-lactoglobulin", "animal-free whey", "non-animal whey protein"],
+    markets: [
+      {
+        marketCode: "US",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2020-03-25",
+            precision: "DAY",
+            title: "FDA has no questions about the GRAS notice",
+            summary: "FDA had no questions about Perfect Day's conclusion that its beta-lactoglobulin is generally recognised as safe (GRAS notice 863).",
+            sourceUrl: fdaGrasNotice(863),
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+    ],
+  },
+
+  // ─── Novel foods: cultivated meat, one entry per company, added 3 Dec 2026 ───
+  {
+    slug: "mosa-meat",
+    name: "Mosa Meat cultivated beef fat",
+    category: "NOVEL_FOOD",
+    ingredientType: "CULTIVATED_MEAT",
+    company: "Mosa Meat",
+    shortDescription: "Beef fat grown from cow cells in a bioreactor, meant to be mixed with plant-based ingredients.",
+    searchKeywords: ["Mosa Meat", "cultivated beef fat", "cultivated fat", "cultivated meat"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "APPLICATION_SUBMITTED",
+        expectedNext: "EFSA safety assessment – no date announced",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2025-01-22",
+            precision: "DAY",
+            title: "Novel food application submitted",
+            summary: "Mosa Meat submitted its first EU novel food application, for cultivated beef fat, to the European Commission.",
+            sourceUrl: "https://www.foodnavigator.com/Article/2025/01/22/mosa-meat-submits-application-to-eu/",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "gourmey",
+    name: "Gourmey cultivated duck (foie gras)",
+    category: "NOVEL_FOOD",
+    ingredientType: "CULTIVATED_MEAT",
+    company: "Gourmey (Parima)",
+    shortDescription:
+      "Duck meat grown from duck cells, made into a foie gras style product. Gourmey became Parima after buying Vital Meat in 2025.",
+    searchKeywords: ["Gourmey", "Parima", "cultivated foie gras", "cultivated duck"],
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "APPLICATION_SUBMITTED",
+        expectedNext: "EFSA safety assessment – no date announced",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2024-07-26",
+            precision: "DAY",
+            title: "First cultivated meat application in the EU",
+            summary: "Gourmey applied for EU authorisation of its cultivated duck – the first cultivated meat application in the EU.",
+            sourceUrl: "https://www.greenqueen.com.hk/gourmey-lab-grown-meat-cultivated-foie-gras-eu-regulatory-approval/",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+      {
+        marketCode: "UK",
+        currentStage: "APPLICATION_SUBMITTED",
+        events: [
+          {
+            stage: "APPLICATION_SUBMITTED",
+            date: "2024-07-26",
+            precision: "DAY",
+            title: "Application to the Food Standards Agency",
+            summary:
+              "The application was submitted on the same day as in the EU. The FSA formally accepted it and chose Gourmey for its sandbox for cell-cultivated products.",
+            sourceUrl:
+              "https://european-biotechnology.com/latest-news/uk-food-standards-agency-accepts-gourmeys-application-for-cultivated-foie-gras/",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+      {
+        marketCode: "SG",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2026-04-15",
+            precision: "DAY",
+            title: "Approved in Singapore",
+            summary: "Parima (formerly Gourmey) announced that the Singapore Food Agency approved its cultivated duck product.",
+            sourceUrl: "https://www.foodnavigator.com/Article/2026/04/15/parima-gets-regulatory-approval-for-cultivated-foie-gras/",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "aleph-farms",
+    name: "Aleph Farms cultivated beef",
+    category: "NOVEL_FOOD",
+    ingredientType: "CULTIVATED_MEAT",
+    company: "Aleph Farms",
+    shortDescription:
+      "Thin-cut beef steak grown from cow cells. First approved in Israel in January 2024, which is not one of Ripe's markets.",
+    searchKeywords: ["Aleph Farms", "cultivated beef", "Aleph Cuts", "cultivated meat"],
+    markets: [
+      {
+        marketCode: "SG",
+        currentStage: "AUTHORISED",
+        expectedNext: "Company plans restaurant launch in 2027",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2026-08-01",
+            precision: "MONTH",
+            title: "Approved in Singapore",
+            summary: "The Singapore Food Agency approved Aleph Farms' cultivated thin-cut steak, about four years after the company applied.",
+            sourceUrl: "https://www.foodingredientsfirst.com/news/aleph-farms-singapore-cultivated-beef-approval.html",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+    ],
+  },
+
+  // ─── Novel foods: insects, added 3 Dec 2026 ───
+  insectProduct({
+    slug: "mealworm",
+    name: "Mealworm (Tenebrio molitor)",
+    description: "Larvae of the yellow mealworm beetle, sold dried, frozen or as powder.",
+    keywords: ["mealworm", "Tenebrio molitor", "yellow mealworm", "insect protein"],
+    euRegulation: "2021/882",
+    euDate: "2021-06-01",
+  }),
+  insectProduct({
+    slug: "migratory-locust",
+    name: "Migratory locust (Locusta migratoria)",
+    description: "A locust species, sold frozen, dried or as powder.",
+    keywords: ["migratory locust", "Locusta migratoria", "locust", "insect protein"],
+    euRegulation: "2021/1975",
+    euDate: "2021-11-12",
+  }),
+  insectProduct({
+    slug: "house-cricket",
+    name: "House cricket (Acheta domesticus)",
+    description: "A cricket species, sold frozen, dried or as powder.",
+    keywords: ["house cricket", "Acheta domesticus", "cricket powder", "insect protein"],
+    euRegulation: "2022/188",
+    euDate: "2022-02-10",
+  }),
+  insectProduct({
+    slug: "lesser-mealworm",
+    name: "Lesser mealworm (Alphitobius diaperinus)",
+    description: "Larvae of the lesser mealworm beetle, sold frozen, as paste, dried or as powder.",
+    keywords: ["lesser mealworm", "Alphitobius diaperinus", "buffalo worm", "insect protein"],
+    euRegulation: "2023/58",
+    euDate: "2023-01-05",
+  }),
 ];
+
+// The four insects share their history: an EU implementing regulation each, and
+// Singapore's July 2024 approval of 16 insect species (which includes all four).
+function insectProduct(insect: {
+  slug: string;
+  name: string;
+  description: string;
+  keywords: string[];
+  euRegulation: string; // e.g. "2021/882"
+  euDate: string; // the regulation's date
+}): SeedProduct {
+  return {
+    slug: insect.slug,
+    name: insect.name,
+    category: "NOVEL_FOOD",
+    ingredientType: "INSECT_PROTEIN",
+    company: null,
+    shortDescription: insect.description,
+    searchKeywords: insect.keywords,
+    markets: [
+      {
+        marketCode: "EU",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: insect.euDate,
+            precision: "DAY",
+            title: "Authorised as a novel food in the EU",
+            summary: `Commission Implementing Regulation (EU) ${insect.euRegulation} added it to the Union list of authorised novel foods.`,
+            sourceUrl: `https://eur-lex.europa.eu/eli/reg_impl/${insect.euRegulation}/oj`,
+            sourceType: "OFFICIAL",
+          },
+        ],
+      },
+      {
+        marketCode: "SG",
+        currentStage: "AUTHORISED",
+        events: [
+          {
+            stage: "AUTHORISED",
+            date: "2024-07-01",
+            precision: "MONTH",
+            title: "Allowed as food in Singapore",
+            summary: "The Singapore Food Agency approved 16 insect species for import and sale as food, including this one.",
+            sourceUrl: "https://www.food-safety.com/articles/9623-singapore-makes-edible-insect-sales-imports-easier-determines-16-safe-species",
+            sourceType: "NEWS",
+          },
+        ],
+      },
+    ],
+  };
+}
 
 // Official pages the worker checks without AI (docs/AI_UPDATE_PIPELINE.md section 3).
 // productSlug = null means a general source for all products.

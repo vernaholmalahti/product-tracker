@@ -92,8 +92,10 @@ Moved here from Phase 8: it only depends on the AI worker from Phase 6, so the a
 ## Phase 7b – More products (decision 20 Nov 2026)
 Research each product with sources first (as for Solein and NMN), then seed. Group products by **ingredient type**, never by health benefit (`CONTENT_GUIDELINES.md` → Product groups).
 - [x] `Product.ingredientType` (e.g. `CULTIVATED_MEAT`, `PRECISION_FERMENTATION`, `BACTERIAL_INGREDIENT`, `NAD_PRECURSOR`) – the product list is grouped under these headings (works with the market filter)
-- [ ] Cultivated meat: e.g. GOOD Meat, UPSIDE Foods, Mosa Meat, Aleph Farms, Vow
-- [ ] Precision fermentation: e.g. Perfect Day / Remilk (dairy proteins), Onego Bio / EVERY (egg proteins)
+- [x] Cultivated meat: Mosa Meat, Gourmey/Parima, Aleph Farms (3 Dec 2026; GOOD Meat, UPSIDE Foods, Vow still to do)
+- [x] Precision fermentation: Perfect Day, Vivici (whey), Onego Bio (egg) – 3 Dec 2026
+- [x] More supplements, HMO, vitamin D2 mushroom powder, Fy protein and insects – 3 Dec 2026 (`CONTENT_GUIDELINES.md` → More products)
+- [x] Stage colours: one scale from early to finished (grey → yellow → light green → green)
 - [x] Akkermansia muciniphila (pasteurised) – batch a), 3 Dec 2026
 - [x] NR (nicotinamide riboside) and urolithin A – batch a), 3 Dec 2026 (sources and decisions: `CONTENT_GUIDELINES.md` → Phase 7b batch a)
 - [ ] Each new product gets `searchKeywords` and its official pages as `SourceWatch` rows

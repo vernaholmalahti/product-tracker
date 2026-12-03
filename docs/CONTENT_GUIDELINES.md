@@ -128,3 +128,31 @@ Made by chemical synthesis; the same compound gut bacteria make from ellagitanni
 2. **NR in GB:** confirmed on the FSA's list of authorised novel foods (NOVEL-96, authorised in England, Scotland and Wales). Seeded as `AUTHORISED` 2020-01-10 with the FSA page as source.
 3. **Singapore:** no SFA approvals were found for these three, so no SG rows.
 4. **Akkermansia in the US:** no row (no FDA GRAS notice; other companies' strains are different products).
+
+### More products – added 3 Dec 2026
+
+Sources for every event are in `server/prisma/seed.ts` (`sourceUrl`). Checked on official lists where possible: FDA's GRAS notice inventory (all notices), the FSA's list of novel foods authorised in Great Britain, EU acts via legislation.gov.uk and the EU Publications Office, the European Commission's insect page. Cultivated meat and Singapore statuses come from trade press (the SFA's own list blocks automated downloads).
+
+| Product | Group | Markets with a verified status |
+|---|---|---|
+| S-acetyl glutathione | Other | EU (positive EFSA opinion, Sep 2026) |
+| Spermidine (wheat germ extract) | Other | EU, UK |
+| L-ergothioneine (Tetrahedron) | Other | EU, UK |
+| PQQ | Other | EU, UK, US |
+| 1-MNA (Pharmena) | Other | EU, UK |
+| Fisetin | Other | none yet |
+| 2′-fucosyllactose | Oligosaccharides | EU, UK, US |
+| Vitamin D2 mushroom powder | Vitamin sources | EU, UK |
+| Fy protein (Nature's Fynd) | Microbial protein | US |
+| Bioalbumen (Onego Bio) | Precision fermentation | US |
+| Animal-free whey (Vivici; Perfect Day) | Precision fermentation | US |
+| Mosa Meat | Cultivated meat | EU (application) |
+| Gourmey / Parima | Cultivated meat | EU, UK (applications), SG (approved) |
+| Aleph Farms | Cultivated meat | SG (approved) |
+| Mealworm, migratory locust, house cricket, lesser mealworm | Insect protein | EU, SG |
+
+**Decisions (3 Dec 2026):**
+- A market whose status couldn't be verified is **left out** rather than shown as a guess (no "not verified" flag in the data model). Left out for now: Fy in the EU (application date), Perfect Day in the UK (ACNFP page gone), fisetin in the EU (only the non-binding novel food catalogue), anything in Singapore without a trade-press report, insects in GB (transitional arrangements, no authorisation).
+- **Calcium alpha-ketoglutarate** is not added: the EU catalogue lists it as "not novel in food supplements", which doesn't fit any stage.
+- GB authorisations kept after Brexit use the EU date, with the FSA list (NOVEL-…) as source.
+- Products are grouped by what they are; "longevity" or "gut health" are never used as groups (see Product groups).
