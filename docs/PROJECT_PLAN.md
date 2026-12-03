@@ -35,7 +35,7 @@ Claude Code: tick the boxes as steps are finished.
 - [x] Register Expo push token with the server (tested 3 Dec 2026 with the `preview` APK: token saved, `npm run notify:status -- solein EU` → notification arrived, tap opened Solein)
 - [x] Follow / unfollow a product
 - [x] Server function `notifyFollowers(productId, message)`
-- [ ] Test by changing a status manually in the database
+- [x] Test by changing a status manually in the database (tested 3 Dec 2026 via the Phase 4 flow: `pending:fake` → approve in the admin web page → status changed and the phone got the notification; then `test-data:clean`)
 
 **Demo:** change a status → phone gets a notification.
 
