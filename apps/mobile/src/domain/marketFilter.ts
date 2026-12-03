@@ -1,4 +1,4 @@
-import type { Market, MarketStatus, ProductSummary, Region } from "@/domain/types";
+import type { Market, MarketStatus, ProductSummary, Region } from "./types.ts";
 
 // What the user picked: everything, a whole region, or one market in a region.
 export type MarketFilter =
