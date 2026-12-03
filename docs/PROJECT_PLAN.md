@@ -32,7 +32,7 @@ Claude Code: tick the boxes as steps are finished.
 
 ## Phase 3 – Follow + push notifications
 - [x] Anonymous device ID (no login needed for consumers at first)
-- [ ] Register Expo push token with the server
+- [x] Register Expo push token with the server (tested 3 Dec 2026 with the `preview` APK: token saved, `npm run notify:status -- solein EU` → notification arrived, tap opened Solein)
 - [x] Follow / unfollow a product
 - [x] Server function `notifyFollowers(productId, message)`
 - [ ] Test by changing a status manually in the database
@@ -85,7 +85,7 @@ Moved here from Phase 8: it only depends on the AI worker from Phase 6, so the a
 - [ ] README screenshots and a short "how the AI pipeline works" section
 - [x] Basic tests: zod schema validation, diff logic, approval rules (+ schedule, API routes – `npm test`)
 - [x] GitHub Actions CI: typechecks + all tests on a fresh PostgreSQL on every push
-- [ ] Personal setup instead of public hosting (decision 20 Nov 2026): Mac as server, phone reaches it over Tailscale, real admin token, worker time when the Mac is awake, `preview` EAS build (standalone APK)
+- [x] Personal setup instead of public hosting (decision 20 Nov 2026): Mac as server, phone reaches it over Tailscale, real admin token, worker time when the Mac is awake (12:00), `preview` EAS build (standalone APK), API locked to Tailscale (`TAILSCALE_ONLY`)
 - [ ] Later, if the app goes public: deploy server (e.g. Render/Railway/Fly) and publish with EAS
 
 ## Phase 7b – More products (decision 20 Nov 2026)
