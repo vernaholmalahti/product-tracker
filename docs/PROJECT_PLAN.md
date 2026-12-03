@@ -82,7 +82,7 @@ Moved here from Phase 8: it only depends on the AI worker from Phase 6, so the a
 ## Phase 7 – Polish for portfolio
 - [x] Empty states, loading states, error messages
 - [x] Branding: name **Ripe**, ripening-ring logo, palette Sprout #1FA463, Zest #A6D93B, Amber #FFB020, Ripe #FF5A1F, Plum #2B1B3D (text/dark), Cream #FFF7EC (background), font Outfit. Use the four ring colours for the timeline stages, always with text labels.
-- [ ] README screenshots and a short "how the AI pipeline works" section
+- [x] README screenshots and a short "how the AI pipeline works" section (+ status table, CI badge, getting started without an API key)
 - [x] Basic tests: zod schema validation, diff logic, approval rules (+ schedule, API routes – `npm test`)
 - [x] GitHub Actions CI: typechecks + all tests on a fresh PostgreSQL on every push
 - [x] Personal setup instead of public hosting (decision 20 Nov 2026): Mac as server, phone reaches it over Tailscale, real admin token, worker time when the Mac is awake (12:00), `preview` EAS build (standalone APK), API locked to Tailscale (`TAILSCALE_ONLY`)
