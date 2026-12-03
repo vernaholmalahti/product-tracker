@@ -95,6 +95,12 @@ cd server && npx prisma db seed       # add seed data from prisma/seed.ts (safe 
 cd apps/mobile && npx expo start      # scan QR with Expo Go; --tunnel if Wi-Fi blocks it; w = open in browser
 cd apps/mobile && npm run typecheck
 cd apps/mobile && npx expo install <package>   # add packages (SDK-compatible versions)
+cd apps/mobile && npx eas-cli@latest build --profile preview --platform android   # standalone APK (talks to the Mac over Tailscale)
+cd apps/mobile && npx eas-cli@latest env:list --environment preview   # EXPO_PUBLIC_API_URL for the preview build (kept in EAS, not git)
+
+# personal setup (Phase 7): Mac = server, phone reaches it over Tailscale
+# keep `npm run dev` (API) running on the Mac; `npm run worker:daily` runs the job at WORKER_CRON (12:00) if the Mac is awake
+# admin page from another device: http://<Mac's Tailscale IP>:8081/admin (Expo dev server running), token = ADMIN_TOKEN in server/.env
 
 # worker (separate process from the API; writes an UpdateRun row per run)
 cd server && npm run worker        # run the update job once now and exit
