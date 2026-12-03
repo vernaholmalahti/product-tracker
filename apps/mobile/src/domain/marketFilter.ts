@@ -56,3 +56,19 @@ export function describeFilter(filter: MarketFilter, markets: Market[]): string 
       return markets.find((m) => m.code === filter.marketCode)?.name ?? filter.marketCode;
   }
 }
+
+// Reads a filter saved on the device. Anything that isn't a valid filter (missing, broken,
+// from an older app version, an unknown region) gives null, and the caller keeps "all markets".
+export function parseMarketFilter(json: string | null): MarketFilter | null {
+  if (!json) return null;
+  try {
+    const value = JSON.parse(json) as Record<string, unknown>;
+    const regionIsKnown = REGIONS.some((r) => r.region === value.region);
+    if (value.kind === "all") return ALL_MARKETS;
+    if (value.kind === "region" && regionIsKnown) return value as MarketFilter;
+    if (value.kind === "market" && regionIsKnown && typeof value.marketCode === "string") return value as MarketFilter;
+    return null;
+  } catch {
+    return null;
+  }
+}

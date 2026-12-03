@@ -8,7 +8,7 @@ import type { Market, MarketStatus, ProductSummary } from "./types.ts";
 import { findBrowseCategory, productsInCategory } from "./categories.ts";
 import { formatEventDate } from "./dates.ts";
 import { groupByIngredientType, ingredientTypeLabel } from "./ingredientTypes.ts";
-import { describeFilter, filterProducts, marketsInRegion, regionLabel } from "./marketFilter.ts";
+import { describeFilter, filterProducts, marketsInRegion, parseMarketFilter, regionLabel } from "./marketFilter.ts";
 
 function status(marketCode: string, marketRegion: MarketStatus["marketRegion"]): MarketStatus {
   return {
@@ -72,6 +72,25 @@ describe("market filter", () => {
     assert.equal(describeFilter({ kind: "all" }, markets), "any market");
     assert.equal(describeFilter({ kind: "region", region: "ASIA" }, markets), "Asia");
     assert.equal(describeFilter({ kind: "market", region: "EUROPE", marketCode: "UK" }, markets), "United Kingdom");
+  });
+});
+
+describe("saved market filter", () => {
+  test("reads what the app saved before (same JSON as JSON.stringify(filter))", () => {
+    assert.deepEqual(parseMarketFilter('{"kind":"all"}'), { kind: "all" });
+    assert.deepEqual(parseMarketFilter('{"kind":"region","region":"EUROPE"}'), { kind: "region", region: "EUROPE" });
+    assert.deepEqual(parseMarketFilter('{"kind":"market","region":"AMERICAS","marketCode":"US"}'), {
+      kind: "market",
+      region: "AMERICAS",
+      marketCode: "US",
+    });
+  });
+
+  test("anything else gives null (the screen keeps 'all markets')", () => {
+    assert.equal(parseMarketFilter(null), null);
+    assert.equal(parseMarketFilter("not json{"), null);
+    assert.equal(parseMarketFilter('{"kind":"region","region":"MARS"}'), null);
+    assert.equal(parseMarketFilter('{"kind":"market","region":"EUROPE"}'), null); // no marketCode
   });
 });
 
