@@ -23,7 +23,7 @@ export function marketsInRegion(markets: Market[], region: Region): Market[] {
   return markets.filter((market) => market.region === region);
 }
 
-function matchesFilter(status: MarketStatus, filter: MarketFilter): boolean {
+export function marketMatchesFilter(status: MarketStatus, filter: MarketFilter): boolean {
   switch (filter.kind) {
     case "all":
       return true;
@@ -40,7 +40,7 @@ export function filterProducts(products: ProductSummary[], filter: MarketFilter)
   return products
     .map((product) => ({
       ...product,
-      markets: product.markets.filter((status) => matchesFilter(status, filter)),
+      markets: product.markets.filter((status) => marketMatchesFilter(status, filter)),
     }))
     .filter((product) => product.markets.length > 0);
 }

@@ -4,8 +4,8 @@ import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "rea
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
-import { describeFilter, filterProducts } from "@/domain/marketFilter";
-import { followedProducts, hasUpdate } from "@/domain/followRecords";
+import { describeFilter } from "@/domain/marketFilter";
+import { countRowsWithoutStatus, myListRows, productsWithoutSeenStages } from "@/domain/myListRows";
 import { useFollows } from "@/hooks/FollowsProvider";
 import { useProducts } from "@/hooks/useProducts";
 import { useSavedMarketFilter } from "@/hooks/useSavedMarketFilter";
@@ -18,25 +18,16 @@ export default function MyListScreen() {
   const { records, ready, markSeen } = useFollows();
   const [filter, setFilter] = useSavedMarketFilter("ripe.myList.marketFilter.v1");
 
-  // Products that no longer exist are skipped here (followedProducts), not shown as errors.
-  const followed = followedProducts(records, products);
-
-  // Follows from before My list existed have no "last seen" stages yet: take today's as the start.
+  // Follows from before My list existed: store today's stages, so "Updated" works from now on.
   useEffect(() => {
-    for (const { record, product } of followedProducts(records, products)) {
-      if (Object.keys(record.lastSeenStages).length === 0) markSeen(product);
-    }
+    for (const product of productsWithoutSeenStages(records, products)) markSeen(product);
   }, [records, products, markSeen]);
 
   if (!ready || (loading && products.length === 0)) return <LoadingView />;
   if (error && products.length === 0) return <ErrorView message={error} onRetry={reload} />;
 
-  // Each row: the product with only the chosen markets, plus "Updated" checked over ALL markets.
-  const rows = followed.map(({ record, product }) => ({
-    product: filterProducts([product], filter)[0] ?? { ...product, markets: [] },
-    updated: hasUpdate(record, product),
-  }));
-  const withoutStatus = rows.filter((row) => row.product.markets.length === 0).length;
+  const rows = myListRows(records, products, filter);
+  const withoutStatus = countRowsWithoutStatus(rows);
 
   return (
     <FlatList
