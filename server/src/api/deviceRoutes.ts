@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
-import { prisma } from "../db/client";
+import { registerDevice } from "../useCases/devices";
 
 export const deviceRoutes = Router();
 
@@ -21,12 +21,6 @@ deviceRoutes.post("/devices", async (req, res) => {
     return;
   }
 
-  const { id, expoPushToken } = parsed.data;
-  await prisma.device.upsert({
-    where: { id },
-    // Already registered: only save the token if one was sent (tokens can change).
-    update: expoPushToken ? { expoPushToken } : {},
-    create: { id, expoPushToken },
-  });
+  await registerDevice(parsed.data.id, parsed.data.expoPushToken);
   res.status(204).end(); // 204 = success, no content to send back
 });
