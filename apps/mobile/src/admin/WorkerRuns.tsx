@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { getUpdateRuns } from "@/data/api/adminClient";
 import type { UpdateRun } from "@/domain/types";
+import { useAsyncData } from "@/hooks/useAsyncData";
 import { colors, fonts, spacing } from "@/theme";
+
+const NO_RUNS: UpdateRun[] = [];
 
 type Props = {
   token: string;
@@ -22,29 +25,8 @@ function durationText(run: UpdateRun): string {
 // "Worker runs" section of the admin page: the latest runs of the update worker,
 // with links to official pages whose content changed.
 export function WorkerRuns({ token, onError }: Props) {
-  const [runs, setRuns] = useState<UpdateRun[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  // State is only set in .then/.catch/.finally callbacks (when the answer arrives),
-  // so it's safe to start from an effect (lint rule set-state-in-effect).
-  const fetchAndStore = useCallback(
-    () =>
-      getUpdateRuns(token)
-        .then(setRuns)
-        .catch(onError)
-        .finally(() => setLoading(false)),
-    [token, onError],
-  );
-
-  // Refresh button (a user action): show the spinner first, then fetch.
-  const load = useCallback(() => {
-    setLoading(true);
-    return fetchAndStore();
-  }, [fetchAndStore]);
-
-  useEffect(() => {
-    void fetchAndStore();
-  }, [fetchAndStore]);
+  const fetchRuns = useCallback(() => getUpdateRuns(token), [token]);
+  const { data: runs, loading, reload: load } = useAsyncData(fetchRuns, { initialData: NO_RUNS, onError });
 
   return (
     <View style={styles.section}>

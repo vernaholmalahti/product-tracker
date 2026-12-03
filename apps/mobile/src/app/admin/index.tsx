@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { approveUpdate, getPendingUpdates, rejectUpdate } from "@/data/api/adminClient";
 import { ApiError } from "@/data/api/client";
@@ -8,13 +8,14 @@ import { clearAdminToken, loadAdminToken, saveAdminToken } from "@/data/adminTok
 import { LoginForm } from "@/admin/LoginForm";
 import { PendingUpdateCard } from "@/admin/PendingUpdateCard";
 import { WorkerRuns } from "@/admin/WorkerRuns";
+import { useAsyncData } from "@/hooks/useAsyncData";
 import { colors, fonts, spacing } from "@/theme";
+
+const NO_UPDATES: PendingUpdate[] = [];
 
 // Admin review page (/admin): pending updates waiting for approval.
 export default function AdminScreen() {
   const [token, setToken] = useState<string | null>(() => loadAdminToken());
-  const [updates, setUpdates] = useState<PendingUpdate[]>([]);
-  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   const logOut = useCallback(() => {
@@ -34,25 +35,14 @@ export default function AdminScreen() {
     [logOut],
   );
 
-  // State is only set in .then/.catch/.finally callbacks (when the answer arrives),
-  // so it's safe to start from an effect (lint rule set-state-in-effect).
-  const fetchAndStore = useCallback(async () => {
-    if (!token) return;
-    return getPendingUpdates(token)
-      .then(setUpdates)
-      .catch(handleError)
-      .finally(() => setLoading(false));
-  }, [token, handleError]);
-
-  // Refresh button (a user action): show the spinner first, then fetch.
-  const load = useCallback(() => {
-    setLoading(true);
-    return fetchAndStore();
-  }, [fetchAndStore]);
-
-  useEffect(() => {
-    void fetchAndStore();
-  }, [fetchAndStore]);
+  // null while logged out: nothing to load until there is a token.
+  const fetchPendingUpdates = useMemo(() => (token ? () => getPendingUpdates(token) : null), [token]);
+  const {
+    data: updates,
+    setData: setUpdates,
+    loading,
+    reload: load,
+  } = useAsyncData(fetchPendingUpdates, { initialData: NO_UPDATES, initialLoading: false, onError: handleError });
 
   function removeFromList(id: string) {
     setUpdates((current) => current.filter((u) => u.id !== id));
