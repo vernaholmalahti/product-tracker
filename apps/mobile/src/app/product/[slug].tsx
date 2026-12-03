@@ -5,7 +5,7 @@ import { FollowButton } from "@/components/FollowButton";
 import { MarketTimeline } from "@/components/MarketTimeline";
 import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
 import { SupplementDisclaimer } from "@/components/SupplementDisclaimer";
-import { categoryLabel } from "@/content/stages";
+import { categoryLabel } from "@/domain/stages";
 import { useFollows } from "@/hooks/FollowsProvider";
 import { useProduct } from "@/hooks/useProduct";
 import { colors, fonts, spacing } from "@/theme";

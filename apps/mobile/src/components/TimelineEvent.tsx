@@ -1,7 +1,8 @@
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import type { Category, StatusEvent } from "@/domain/types";
 import { formatEventDate } from "@/domain/dates";
-import { sourceTypeLabel, stageColor, stageExplanation, stageLabel } from "@/content/stages";
+import { sourceTypeLabel, stageExplanation, stageLabel } from "@/domain/stages";
+import { stageColor } from "./stageColors";
 import { colors, fonts, spacing } from "@/theme";
 
 type Props = {

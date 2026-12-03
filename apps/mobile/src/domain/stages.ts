@@ -1,5 +1,4 @@
-import type { Category, SourceType, Stage } from "@/domain/types";
-import { colors } from "@/theme";
+import type { Category, SourceType, Stage } from "./types.ts";
 
 // Plain-English labels for each stage (docs/CONTENT_GUIDELINES.md).
 const stageLabels: Record<Stage, string> = {
@@ -13,19 +12,6 @@ const stageLabels: Record<Stage, string> = {
   WITHDRAWN: "Withdrawn",
 };
 
-// Ring colours from docs/BRANDING.md. Always shown together with a text label,
-// never colour alone (colour-blind users).
-const stageColors: Record<Stage, string> = {
-  NOT_SUBMITTED: colors.neutral,
-  APPLICATION_SUBMITTED: colors.sprout,
-  UNDER_ASSESSMENT: colors.zest,
-  POSITIVE_SAFETY_OPINION: colors.amber,
-  AUTHORISED: colors.amber,
-  ON_MARKET: colors.ripe,
-  REJECTED: colors.neutral,
-  WITHDRAWN: colors.neutral,
-};
-
 type StageContext = { category: Category; marketCode: string };
 
 // FDA doesn't "authorise" supplement ingredients, so US supplements get their
@@ -35,10 +21,6 @@ export function stageLabel(stage: Stage, context: StageContext): string {
     return "Allowed in supplements";
   }
   return stageLabels[stage];
-}
-
-export function stageColor(stage: Stage): string {
-  return stageColors[stage];
 }
 
 export function categoryLabel(category: Category): string {

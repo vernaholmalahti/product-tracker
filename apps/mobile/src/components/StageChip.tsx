@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import type { Category, Stage } from "@/domain/types";
-import { stageColor, stageLabel } from "@/content/stages";
+import { stageLabel } from "@/domain/stages";
+import { stageColor } from "./stageColors";
 import { colors, fonts, spacing } from "@/theme";
 
 type Props = {
