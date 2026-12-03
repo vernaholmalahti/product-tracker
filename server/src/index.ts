@@ -6,6 +6,9 @@ import { config } from "./config";
 // 3000 is often taken by other dev servers; Expo uses 8081.
 const port = config.port;
 
-createApp().listen(port, () => {
+createApp({ tailscaleOnly: config.tailscaleOnly }).listen(port, () => {
   console.log(`Ripe API listening on http://localhost:${port}`);
+  if (config.tailscaleOnly) {
+    console.log("TAILSCALE_ONLY: requests are accepted only from this Mac and over Tailscale.");
+  }
 });

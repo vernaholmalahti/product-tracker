@@ -69,4 +69,5 @@ AI_FULL_CHECK_DAYS=7
 ADMIN_TOKEN=change-me
 WORKER_CRON=0 6 * * *
 WORKER_TIMEZONE=Europe/Helsinki
+TAILSCALE_ONLY=false   # true = API answers only this computer and Tailscale devices (403 for Wi-Fi/LAN)
 ```

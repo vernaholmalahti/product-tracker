@@ -5,13 +5,23 @@ import { deviceRoutes } from "./deviceRoutes";
 import { followRoutes } from "./followRoutes";
 import { healthRoutes } from "./healthRoutes";
 import { marketRoutes } from "./marketRoutes";
+import { onlyLoopbackOrTailscale } from "./networkGuard";
 import { productRoutes } from "./productRoutes";
 
 // Builds the Express app but does NOT start listening.
 // Keeping this separate from index.ts means tests (Phase 7) can use the app
 // without opening a real network port.
-export function createApp() {
+type AppOptions = {
+  tailscaleOnly?: boolean; // personal setup: refuse requests that didn't come via loopback or Tailscale
+};
+
+export function createApp({ tailscaleOnly = false }: AppOptions = {}) {
   const app = express();
+
+  // First in line, so a refused request never reaches CORS, JSON parsing or any route.
+  if (tailscaleOnly) {
+    app.use(onlyLoopbackOrTailscale);
+  }
 
   // CORS: lets the web preview (localhost:8081) call this API (localhost:4000).
   // Open to all origins because the data is public and we don't use cookies;

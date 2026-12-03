@@ -101,6 +101,7 @@ cd apps/mobile && npx eas-cli@latest env:list --environment preview   # EXPO_PUB
 # personal setup (Phase 7): Mac = server, phone reaches it over Tailscale
 # keep `npm run dev` (API) running on the Mac; `npm run worker:daily` runs the job at WORKER_CRON (12:00) if the Mac is awake
 # admin page from another device: http://<Mac's Tailscale IP>:8081/admin (Expo dev server running), token = ADMIN_TOKEN in server/.env
+# TAILSCALE_ONLY=true in server/.env: the API refuses Wi-Fi/LAN requests (403) – set false to use Expo Go over Wi-Fi
 
 # worker (separate process from the API; writes an UpdateRun row per run)
 cd server && npm run worker        # run the update job once now and exit
