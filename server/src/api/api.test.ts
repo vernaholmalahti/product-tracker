@@ -74,6 +74,28 @@ describe("public routes", () => {
     }
   });
 
+  test("GET /products and /products/:slug keep the field names the app relies on", async () => {
+    const list = (await (await get("/products")).json()) as Record<string, unknown>[];
+    const solein = list.find((p) => p.slug === "solein")!;
+    assert.deepEqual(Object.keys(solein).sort(), [
+      "category", "company", "imageUrl", "ingredientType", "markets", "name", "shortDescription", "slug",
+    ]);
+    const market = (solein.markets as Record<string, unknown>[])[0]!;
+    assert.deepEqual(Object.keys(market).sort(), [
+      "currentStage", "expectedNext", "lastCheckedAt", "marketCode", "marketName", "marketRegion",
+    ]);
+
+    const detail = (await (await get("/products/solein")).json()) as { markets: Record<string, unknown>[] };
+    const detailMarket = detail.markets[0]!;
+    assert.deepEqual(Object.keys(detailMarket).sort(), [
+      "currentStage", "events", "expectedNext", "lastCheckedAt", "marketCode", "marketName", "marketRegion",
+    ]);
+    const event = (detailMarket.events as Record<string, unknown>[])[0]!;
+    assert.deepEqual(Object.keys(event).sort(), [
+      "eventDate", "eventDatePrecision", "sourceType", "sourceUrl", "stage", "summary", "title",
+    ]);
+  });
+
   test("GET /products/:slug answers 404 for an unknown product", async () => {
     const response = await get("/products/does-not-exist");
     assert.equal(response.status, 404);
@@ -104,6 +126,12 @@ describe("devices and follows", () => {
 
     assert.equal((await send("DELETE", "/follows", { deviceId, productSlug: "solein" })).status, 204);
     assert.deepEqual(await (await get(`/devices/${deviceId}/follows`)).json(), []);
+  });
+
+  test("following creates the device if the app's start-up registration failed", async () => {
+    const deviceId = newDeviceId(); // never sent to POST /devices
+    assert.equal((await send("POST", "/follows", { deviceId, productSlug: "solein" })).status, 204);
+    assert.ok(await prisma.device.findUnique({ where: { id: deviceId } }), "device row created");
   });
 
   test("following an unknown product is 404", async () => {
@@ -158,6 +186,43 @@ describe("admin routes", () => {
       await prisma.statusEvent.deleteMany({ where: { sourceUrl: "https://example.com/ripe-api-test" } });
       await prisma.pendingUpdate.deleteMany({ where: { id: { in: [toApprove.id, toReject.id] } } });
       await prisma.productMarketStatus.update({ where: { id: status.id }, data: { currentStage: status.currentStage } });
+    }
+  });
+
+  test("the admin lists keep the shape the admin page relies on", async () => {
+    const status = await prisma.productMarketStatus.findFirstOrThrow({
+      where: { product: { slug: "nmn" }, marketCode: "EU" },
+    });
+    const pending = await prisma.pendingUpdate.create({
+      data: {
+        productMarketStatusId: status.id,
+        proposedStage: "AUTHORISED",
+        eventDate: new Date("2027-01-15"),
+        title: "[TEST] API list test",
+        summary: "Created by api.test.ts and removed afterwards.",
+        sourceUrl: "https://example.com/ripe-api-list-test",
+        sourceType: "OFFICIAL",
+        evidenceQuote: "test quote",
+        origin: "SOURCE_CHECK",
+        checkNotes: ["test note"],
+      },
+    });
+    try {
+      const list = (await (await get("/admin/pending-updates", admin)).json()) as Record<string, unknown>[];
+      const item = list.find((u) => u.id === pending.id)!;
+      assert.deepEqual(Object.keys(item).sort(), [
+        "checkNotes", "confidence", "createdAt", "currentStage", "eventDate", "eventDatePrecision", "evidenceQuote",
+        "id", "marketCode", "marketName", "origin", "product", "proposedStage", "sourceType", "sourceUrl", "summary", "title",
+      ]);
+      assert.deepEqual(item.product, { slug: "nmn", name: "NMN (nicotinamide mononucleotide)", category: "SUPPLEMENT_INGREDIENT" });
+      assert.equal(item.eventDate, "2027-01-15");
+      assert.equal(item.marketName, "European Union");
+      assert.deepEqual(item.checkNotes, ["test note"]);
+
+      const runs = (await (await get("/admin/update-runs?limit=1", admin)).json()) as unknown[];
+      assert.ok(Array.isArray(runs) && runs.length <= 1);
+    } finally {
+      await prisma.pendingUpdate.delete({ where: { id: pending.id } });
     }
   });
 });
