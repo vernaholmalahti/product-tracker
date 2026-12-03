@@ -51,9 +51,14 @@ describe("public routes", () => {
   test("GET /products lists the seeded products with their markets", async () => {
     const response = await get("/products");
     assert.equal(response.status, 200);
-    const products = (await response.json()) as { slug: string; markets: { marketCode: string }[] }[];
+    const products = (await response.json()) as {
+      slug: string;
+      ingredientType: string;
+      markets: { marketCode: string }[];
+    }[];
     const solein = products.find((p) => p.slug === "solein");
     assert.ok(solein, "Solein is seeded");
+    assert.equal(solein.ingredientType, "MICROBIAL_PROTEIN");
     assert.deepEqual(solein.markets.map((m) => m.marketCode).sort(), ["EU", "SG", "US"]);
   });
 

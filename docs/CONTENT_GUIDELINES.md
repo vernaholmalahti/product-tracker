@@ -18,7 +18,21 @@ Explain in the app, in plain language, that a positive safety opinion is **not y
 
 ## Product groups
 
-Products are grouped by **what the ingredient is**, never by what it is said to do (decision 20 Nov 2026). Examples: *cultivated meat*, *precision fermentation*, *insect protein*, *probiotic bacteria*, *oligosaccharides*, *NAD+ precursors*.
+Products are grouped by **what the ingredient is**, never by what it is said to do (decision 20 Nov 2026). Examples: *cultivated meat*, *precision fermentation*, *insect protein*, *bacterial ingredients*, *oligosaccharides*, *NAD+ precursors*.
+
+The groups are stored in `Product.ingredientType` (Phase 7b):
+
+| Value | Label in the app | Examples |
+|---|---|---|
+| `MICROBIAL_PROTEIN` | Microbial protein | Solein |
+| `CULTIVATED_MEAT` | Cultivated meat | GOOD Meat, UPSIDE Foods, Mosa Meat |
+| `PRECISION_FERMENTATION` | Precision fermentation | Perfect Day, Onego Bio |
+| `BACTERIAL_INGREDIENT` | Bacterial ingredients | pasteurised *Akkermansia muciniphila* |
+| `NAD_PRECURSOR` | NAD+ precursors | NMN, NR |
+| `POLYPHENOL_METABOLITE` | Polyphenol metabolites | urolithin A |
+| `OTHER` | Other | fallback |
+
+Don't use the word **"probiotic"**: in the EU it is treated as an implied health claim, and it means *live* bacteria – pasteurised Akkermansia is authorised as inactivated bacteria.
 
 Never use benefit or disease groups such as "anti-ageing", "gut health" or "for Parkinson's": the app itself would then be making a health claim (ground rule 4), and health claims for foods and supplements are regulated by law. Medicines get their own category with stricter rules (`PROJECT_PLAN.md` Phase 9).
 

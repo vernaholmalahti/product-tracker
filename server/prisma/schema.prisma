@@ -17,6 +17,17 @@ enum Category {
   SUPPLEMENT_INGREDIENT
 }
 
+// What the ingredient IS – never what it is said to do (CONTENT_GUIDELINES.md → Product groups).
+enum IngredientType {
+  MICROBIAL_PROTEIN // e.g. Solein
+  CULTIVATED_MEAT
+  PRECISION_FERMENTATION
+  BACTERIAL_INGREDIENT // e.g. pasteurised Akkermansia ("probiotic" is avoided: it implies a health claim)
+  NAD_PRECURSOR // e.g. NMN, NR
+  POLYPHENOL_METABOLITE // e.g. urolithin A
+  OTHER
+}
+
 // Generic regulatory stages; meaning per market is in docs/CONTENT_GUIDELINES.md
 enum Stage {
   NOT_SUBMITTED
@@ -73,6 +84,7 @@ model Product {
   slug             String    @unique // e.g. "solein", used in URLs
   name             String
   category         Category
+  ingredientType   IngredientType // product group in the app (Phase 7b)
   company          String?
   shortDescription String
   imageUrl         String?

@@ -11,6 +11,7 @@ A food ingredient or supplement ingredient we track.
 | slug | string, unique | e.g. `solein`, `nmn` |
 | name | string | "Solein" |
 | category | enum | `NOVEL_FOOD`, `SUPPLEMENT_INGREDIENT` |
+| ingredientType | enum | Product group – what the ingredient **is**, never what it does: `MICROBIAL_PROTEIN`, `CULTIVATED_MEAT`, `PRECISION_FERMENTATION`, `BACTERIAL_INGREDIENT`, `NAD_PRECURSOR`, `POLYPHENOL_METABOLITE`, `OTHER` (Phase 7b) |
 | company | string? | e.g. "Solar Foods" |
 | shortDescription | string | 1–2 sentences, plain language |
 | imageUrl | string? | product/ingredient image (own or licensed only) |

@@ -5,6 +5,7 @@ import { prisma } from "../src/db/client";
 import type {
   Category,
   DatePrecision,
+  IngredientType,
   Region,
   SourceType,
   SourceWatchKind,
@@ -41,6 +42,7 @@ type SeedProduct = {
   slug: string;
   name: string;
   category: Category;
+  ingredientType: IngredientType; // product group: what it IS, never what it does
   company: string | null;
   shortDescription: string;
   searchKeywords: string[];
@@ -52,6 +54,7 @@ const products: SeedProduct[] = [
     slug: "solein",
     name: "Solein",
     category: "NOVEL_FOOD",
+    ingredientType: "MICROBIAL_PROTEIN",
     company: "Solar Foods",
     shortDescription:
       "Protein powder made from microbes grown using CO₂ and hydrogen (gas fermentation).",
@@ -126,6 +129,7 @@ const products: SeedProduct[] = [
     slug: "nmn",
     name: "NMN (nicotinamide mononucleotide)",
     category: "SUPPLEMENT_INGREDIENT",
+    ingredientType: "NAD_PRECURSOR",
     company: null, // several manufacturers
     shortDescription:
       "A compound related to vitamin B3 that is sold as a supplement ingredient in some markets. Its legal status differs between countries.",

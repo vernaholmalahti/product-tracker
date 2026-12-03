@@ -90,7 +90,7 @@ Moved here from Phase 8: it only depends on the AI worker from Phase 6, so the a
 
 ## Phase 7b – More products (decision 20 Nov 2026)
 Research each product with sources first (as for Solein and NMN), then seed. Group products by **ingredient type**, never by health benefit (`CONTENT_GUIDELINES.md` → Product groups).
-- [ ] `Product.ingredientType` (e.g. `CULTIVATED_MEAT`, `PRECISION_FERMENTATION`, `PROBIOTIC_BACTERIA`, `NAD_PRECURSOR`) + filter in the app
+- [ ] `Product.ingredientType` (e.g. `CULTIVATED_MEAT`, `PRECISION_FERMENTATION`, `BACTERIAL_INGREDIENT`, `NAD_PRECURSOR`) + filter in the app – database, seed and API done; app groups next
 - [ ] Cultivated meat: e.g. GOOD Meat, UPSIDE Foods, Mosa Meat, Aleph Farms, Vow
 - [ ] Precision fermentation: e.g. Perfect Day / Remilk (dairy proteins), Onego Bio / EVERY (egg proteins)
 - [ ] Akkermansia muciniphila (pasteurised)
