@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
-import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
+import { ErrorView, LoadingView, RefreshErrorNotice } from "@/components/StatusViews";
 import { describeFilter } from "@/domain/marketFilter";
 import { countRowsWithoutStatus, myListRows, productsWithoutSeenStages } from "@/domain/myListRows";
 import { useFollows } from "@/hooks/FollowsProvider";
@@ -14,7 +14,7 @@ import { colors, fonts, spacing } from "@/theme";
 // My list (route /my-list): every product this device follows, with its current stage
 // in the chosen markets and an "Updated" badge when a stage changed since the user last looked.
 export default function MyListScreen() {
-  const { products, markets, loading, error, reload } = useProducts();
+  const { products, markets, loading, error, dataFrom, reload } = useProducts();
   const { records, ready, markSeen } = useFollows();
   const [filter, setFilter] = useSavedMarketFilter("ripe.myList.marketFilter.v1");
 
@@ -39,7 +39,7 @@ export default function MyListScreen() {
       ListHeaderComponent={
         <>
           <Stack.Screen options={{ title: "My list" }} />
-          {error && <InlineNotice tone="error" text={`Couldn't refresh: ${error}`} />}
+          <RefreshErrorNotice error={error} dataFrom={dataFrom} />
           {rows.length > 0 && (
             <>
               <Text style={styles.intro}>

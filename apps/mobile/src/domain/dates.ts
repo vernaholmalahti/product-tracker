@@ -19,3 +19,10 @@ export function formatCheckedDate(isoTimestamp: string): string {
   const date = new Date(isoTimestamp);
   return `${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
 }
+
+// When an offline copy was saved, in the user's own time: "3 Dec, 14:05".
+export function formatSavedAt(isoTimestamp: string): string {
+  const date = new Date(isoTimestamp);
+  const time = `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  return `${date.getDate()} ${MONTHS[date.getMonth()]}, ${time}`;
+}

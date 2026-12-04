@@ -10,7 +10,10 @@ const NOTHING_YET: [ProductSummary[], Market[]] = [[], []];
 
 // All products (with their status per market) and the markets for the filter.
 export function useProducts() {
-  const { data, loading, error, reload } = useAsyncData(fetchProductsAndMarkets, { initialData: NOTHING_YET });
+  const { data, loading, error, dataFrom, reload } = useAsyncData(fetchProductsAndMarkets, {
+    initialData: NOTHING_YET,
+    cacheKey: "products", // browsing works offline with the last list
+  });
   const [products, markets] = data;
-  return { products, markets, loading, error: errorMessage(error), reload };
+  return { products, markets, loading, error: errorMessage(error), dataFrom, reload };
 }

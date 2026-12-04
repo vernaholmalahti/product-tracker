@@ -1,4 +1,5 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { formatSavedAt } from "@/domain/dates";
 import { colors, fonts, spacing } from "@/theme";
 
 // Full-screen loading spinner, used while a screen loads its first data.
@@ -37,6 +38,16 @@ export function InlineNotice({ text, tone = "info" }: { text: string; tone?: "in
       {text}
     </Text>
   );
+}
+
+// Above content that is still shown after a refresh failed – e.g. the Mac running the
+// server is asleep. dataFrom = when the shown data came from the server.
+export function RefreshErrorNotice({ error, dataFrom }: { error: string | null; dataFrom: string | null }) {
+  if (!error) return null;
+  const text = dataFrom
+    ? `Can't reach Ripe's server – showing data from ${formatSavedAt(dataFrom)}.`
+    : `Couldn't refresh: ${error}`;
+  return <InlineNotice tone="error" text={text} />;
 }
 
 const styles = StyleSheet.create({

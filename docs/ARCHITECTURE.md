@@ -34,6 +34,8 @@ flowchart TD
 | data | `src/data/` | The outside world: the Ripe API (`api/`), AsyncStorage (`followStore.ts`, `savedMarketFilter.ts`), device ID, push token, admin token. Implements the domain interfaces. |
 | presentation | `src/app/` (routes), `src/components/`, `src/hooks/`, `src/admin/` | Screens and components. Data comes through hooks (`useAsyncData`, `useProducts`, `useFollows`…), never straight from fetch or AsyncStorage. |
 
+**Offline copies (Dec 2026).** The product list and every product page that was opened are saved on the phone (`data/offlineCache.ts`, keys `ripe.cache.v1:…`). When the server can't be reached – e.g. the Mac running it is asleep – the app shows the saved copy with "Can't reach Ripe's server – showing data from …". Following still needs the server (push notifications depend on it).
+
 A use case or interface is added only where there is real logic or a real outside dependency – plain loading (e.g. the product list) goes from a hook straight to `data/api`.
 
 ### 2. API server (`server/src/api`)

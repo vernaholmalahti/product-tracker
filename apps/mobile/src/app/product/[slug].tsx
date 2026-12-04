@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { FollowButton } from "@/components/FollowButton";
 import { MarketTimeline } from "@/components/MarketTimeline";
-import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
+import { ErrorView, InlineNotice, LoadingView, RefreshErrorNotice } from "@/components/StatusViews";
 import { SupplementDisclaimer } from "@/components/SupplementDisclaimer";
 import { categoryLabel } from "@/domain/stages";
 import { useFollows } from "@/hooks/FollowsProvider";
@@ -14,7 +14,7 @@ import { colors, fonts, spacing } from "@/theme";
 // /product/solein → slug = "solein".
 export default function ProductScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const { product, loading, error, notFound, reload } = useProduct(slug);
+  const { product, loading, error, notFound, dataFrom, reload } = useProduct(slug);
   const { markSeen } = useFollows();
 
   // The user now sees the current stages → clears the "Updated" badge in My list.
@@ -50,7 +50,7 @@ export default function ProductScreen() {
       <Stack.Screen options={{ title: product.name }} />
 
       {/* A refresh failed, but we still have the earlier data: say so, keep showing it. */}
-      {error && <InlineNotice tone="error" text={`Couldn't refresh: ${error}`} />}
+      <RefreshErrorNotice error={error} dataFrom={dataFrom} />
 
       <Text style={styles.meta}>{meta}</Text>
       <Text style={styles.description}>{product.shortDescription}</Text>

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { RefreshControl, SectionList, StyleSheet, Text, View } from "react-native";
 import { MarketFilterBar } from "@/components/MarketFilterBar";
 import { ProductCard } from "@/components/ProductCard";
-import { ErrorView, InlineNotice, LoadingView } from "@/components/StatusViews";
+import { ErrorView, LoadingView, RefreshErrorNotice } from "@/components/StatusViews";
 import { findBrowseCategory, productsInCategory } from "@/domain/categories";
 import { groupByIngredientType } from "@/domain/ingredientTypes";
 import { ALL_MARKETS, describeFilter, filterProducts, type MarketFilter } from "@/domain/marketFilter";
@@ -15,7 +15,7 @@ import { colors, fonts, spacing } from "@/theme";
 export default function BrowseScreen() {
   const { category: slug } = useLocalSearchParams<{ category: string }>();
   const browseCategory = findBrowseCategory(slug);
-  const { products, markets, loading, error, reload } = useProducts();
+  const { products, markets, loading, error, dataFrom, reload } = useProducts();
   const [filter, setFilter] = useState<MarketFilter>(ALL_MARKETS);
 
   // Unknown URL like /browse/xyz
@@ -46,7 +46,7 @@ export default function BrowseScreen() {
         <>
           <Stack.Screen options={{ title: browseCategory.title }} />
           {/* A pull-to-refresh failed, but the earlier list is still shown – say so. */}
-          {error && <InlineNotice tone="error" text={`Couldn't refresh: ${error}`} />}
+          <RefreshErrorNotice error={error} dataFrom={dataFrom} />
           <Text style={styles.intro}>{browseCategory.description}</Text>
           <MarketFilterBar markets={markets} value={filter} onChange={setFilter} />
         </>
